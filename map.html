@@ -92,6 +92,8 @@ header h1 span{color:var(--acc)}
 .rule b{color:var(--acc2)}
 .meta{font-size:.75rem;color:var(--sub)}
 .meta .lbl{color:var(--dim)}
+.hours{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4em;overflow-wrap:anywhere}
+.hours a{color:inherit;text-decoration:underline dotted;text-underline-offset:2px}
 .note{font-size:.73rem;color:var(--dim)}
 .dishes{font-size:.74rem;color:var(--txt);line-height:1.7}
 .dishes .lbl{color:var(--dim)}
@@ -252,6 +254,20 @@ document.querySelector('.ctl').addEventListener('click',e=>{const b=e.target.clo
 });
 
 // ---- 清單 ----
+function hoursLine(d){
+  const hours=Array.isArray(d.hours)?d.hours.filter(h=>h&&typeof h.text==='string'&&h.text.trim()):[];
+  const lines=hours.map(h=>{
+    const text=(h.branch?esc(h.branch)+' · ':'')+esc(h.text);
+    const title=h.asOf?' title="資料日期 '+escA(h.asOf)+'"':'';
+    const content=/^https?:\/\//i.test(h.url||'')
+      ? `<a href="${escA(h.url)}" target="_blank" rel="noopener"${title}>${text}</a>`
+      : `<span${title}>${text}</span>`;
+    const lookup=!h.url&&/^https?:\/\//i.test(h.lookupUrl||'')
+      ? ` · <a href="${escA(h.lookupUrl)}" target="_blank" rel="noopener" aria-label="查詢${escA(d.name)}的營業時間">查詢</a>` : '';
+    return `<div>${content}${lookup}</div>`;
+  }).join('');
+  return `<div class="meta hours"><span class="lbl">🕒 營業時間</span><div>${lines||'時間待確認'}</div></div>`;
+}
 function dishLine(d){
   if(!d.dishes||!d.dishes.length) return '';
   const yy=y=>'’'+String(y).slice(2);
@@ -303,6 +319,7 @@ function opCard(d){
     <div class="badges">${d.p500&&d.p500.length?`<span class="b p500">🍽 500盤 1盤·${d.p500.map(yy).join('·')}</span>`:''}${d.b500&&d.b500.length?`<span class="b b500">🥣 500碗 1碗·${d.b500.map(yy).join('·')}</span>`:''}${sweetBadge(d)}${RT[d.ruleType]?`<span class="b rt">${RT[d.ruleType]}</span>`:''}${cathayBadge(d)}${cardBadges(d)}</div>
     ${d.chk?`<div class="meta"><span class="lbl">🏪 營業狀態(${esc(d.chk)} 查):</span>${ST[d.st]||''}</div>${d.opNote?`<div class="meta">📝 ${esc(d.opNote)}</div>`:''}<div class="rule"><b>訂位方式:</b>${esc(d.rule)}</div>`:''}
     ${d.addr?`<div class="meta"><span class="lbl">📮 地址(${d.addrYear} ${esc(d.addrSrc||'500盤')} 官方地圖):</span>${esc(d.addr)}</div>`:''}
+    ${hoursLine(d)}
     ${d.s500&&d.cityNote?`<div class="note">📍 ${esc(d.cityNote)}</div>`:''}
     ${d.cat?`<div class="meta"><span class="lbl">🍴 種類:</span>${esc(d.cat)}${d.catSrc?`（${esc(d.catSrc)}）`:''}</div>`:''}
     ${multi}${dishLine(d)}${awardDishLine(d.bdishes,'🥣 500碗入選菜色','道')}${awardDishLine(d.sdishes,'🍰 500甜入選甜點','項')}${btns}
@@ -325,6 +342,7 @@ function card(d){
     <div class="ctype">${esc(d.type)}${d.dist?' ・ '+esc(d.dist):''}</div>
     <div class="badges">${mb}${mp}${p5}${b5}${sweetBadge(d)}${lv}${rt}${aw}${cathayBadge(d)}${cardBadges(d)}</div>
     <div class="rule"><b>放位規則:</b>${esc(d.rule)}</div>
+    ${hoursLine(d)}
     ${d.price?`<div class="meta"><span class="lbl">💰 價位:</span>${esc(d.price)}　<span class="lbl">🎫 平台:</span>${esc(d.platform||'—')}</div>`:''}
     ${d.mplate&&d.mplate.length?`<div class="meta"><span class="lbl">📕 米其林指南:</span>${mtext(d.mplate)}</div>`:''}
     ${multi}${dishLine(d)}${awardDishLine(d.bdishes,'🥣 500碗入選菜色','道')}${awardDishLine(d.sdishes,'🍰 500甜入選甜點','項')}${btns}${gmapLine(d)}</div>`;
