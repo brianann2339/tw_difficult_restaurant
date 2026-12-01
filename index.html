@@ -118,7 +118,11 @@ details.closedbox[open] .ctog::before{content:"收合 ▴"}
 footer{max-width:960px;margin:34px auto 0;padding:18px 4px 10px;border-top:1px solid var(--line);font-size:.68rem;color:var(--dim);line-height:1.7}
 footer b{color:var(--sub)}
 .empty{text-align:center;color:var(--dim);padding:40px 0;font-size:.85rem}
+.time-filter{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin:4px 0 8px;font-size:.83rem;color:var(--sub)}
+.time-filter input,.time-filter button{color-scheme:dark;font:inherit;background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:7px;padding:5px 8px;max-width:100%;box-sizing:border-box}
+.time-filter button{cursor:pointer}.time-filter small{color:var(--dim)}
 </style>
+<script src="hours-filter.js"></script>
 </head>
 <body>
 <header>
@@ -141,6 +145,7 @@ footer b{color:var(--sub)}
 
 <div class="wrap">
   <div class="controls">
+    <div class="time-filter"><label for="openAt">營業時間</label><input id="openAt" type="datetime-local" aria-describedby="timeHint"><button type="button" id="clearTime" hidden>清除時間</button><small id="timeHint">台灣時間 · 含待確認店家</small></div>
     <input class="search" id="q" type="search" placeholder="搜尋店名、料理、地區、500盤／500碗菜色、500甜品項⋯">
     <div class="chiprow" id="michRow"></div>
     <div class="chiprow" id="p500Row"></div>
@@ -1314,7 +1319,7 @@ function render(){
     cathay: d=>fCathay==='全部'||CATHAYCAT[fCathay](d),
   };
   const hit = d=>!q || (d.name+(d.en||'')+d.type+(d.city||'')+(d.dist||'')+(d.awards||'')+d.rule+(d.note||'')+(d.dishes? ' '+d.dishes.map(x=>x.n).join(' '):'')+(d.bdishes? ' '+d.bdishes.map(x=>x.n).join(' '):'')+' '+(d.sdishes||[]).map(x=>x.n).join(' ')+' '+(d.sweets||[]).map(x=>x.name).join(' ')).toLowerCase().includes(q);
-  const base = skip=>ACTIVE.filter(d=>hit(d) && Object.keys(F).every(k=>k===skip||F[k](d)));
+  const base = skip=>ACTIVE.filter(d=>HoursFilter.includes(d) && hit(d) && Object.keys(F).every(k=>k===skip||F[k](d)));
   // 某一列標籤的店數＝套用搜尋與其他各列目前的選擇後，再加上這個標籤
   const tally = (skip,test)=>{const b=base(skip); return it=>it==='全部'? b.length : b.filter(d=>test(it,d)).length;};
   chips('michRow',['全部','星級','推薦','餐盤／入選（歷屆）','必比登','非米其林'],fMich,v=>fMich=v,tally('mich',(it,d)=>MICHCAT[it](d)));
@@ -1333,6 +1338,7 @@ function render(){
   document.getElementById('cnt').textContent=`顯示 ${shown.length} / ${list.length} 間`;
 }
 
+HoursFilter.bind(()=>{showAll=false;document.getElementById('closedSect').hidden=!!document.getElementById('openAt').value;render();});
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();showAll=false;render();});
 document.getElementById('moreBtn').onclick=()=>{showAll=true;render();};
 document.getElementById('stTotal').textContent=ACTIVE.length;

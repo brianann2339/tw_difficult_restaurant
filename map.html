@@ -118,7 +118,11 @@ details.dishes .dlist{margin-top:4px}
 footer{max-width:960px;margin:34px auto 0;padding:18px 4px 10px;border-top:1px solid var(--line);font-size:.68rem;color:var(--dim);line-height:1.7}
 footer b{color:var(--sub)}
 footer a{color:var(--sub)}
+.time-filter{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin:4px 0 8px;font-size:.83rem;color:var(--sub)}
+.time-filter input,.time-filter button{color-scheme:dark;font:inherit;background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:7px;padding:5px 8px;max-width:100%;box-sizing:border-box}
+.time-filter button{cursor:pointer}.time-filter small{color:var(--dim)}
 </style>
+<script src="hours-filter.js"></script>
 </head>
 <body>
 <header>
@@ -138,6 +142,7 @@ footer a{color:var(--sub)}
   </div>
 
   <div class="ctl">
+    <div class="time-filter"><label for="openAt">營業時間</label><input id="openAt" type="datetime-local" aria-describedby="timeHint"><button type="button" id="clearTime" hidden>清除時間</button><small id="timeHint">台灣時間 · 含待確認店家</small></div>
     <div class="row"><span class="lbl">台北市</span><div class="chips" id="chipsTpe"></div><button class="mini" type="button" data-all="台北">全選</button></div>
     <div class="row"><span class="lbl">新北市</span><div class="chips" id="chipsNtp"></div><button class="mini" type="button" data-all="新北">全選</button></div>
     <div class="row" id="rowUnk" hidden><span class="lbl">其他</span><div class="chips" id="chipsUnk"></div></div>
@@ -183,7 +188,7 @@ function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function escA(s){return esc(s).replace(/"/g,'&quot;')}
 function fLabel(){const a=[fMich,fCat,fRt==='全部'?fRt:RT[fRt],fLv==='全部'?fLv:'難度'+LV[fLv][0],fCathay==='全部'?fCathay:(CATHAY[fCathay]||CARDS[fCathay])[0]].filter(x=>x!=='全部'); return esc(a.join('、'))}  // 目前篩選條件（類別、種類、訂位規則、難度、信用卡）的文字（已跳脫，可直接放進 HTML）
 function areasOf(d){return Array.isArray(d.area)? d.area : (d.area? [d.area] : [])}
-function pool(){return DATA.filter(d=>!d.closed && (d.city==='台北'||d.city==='新北') && MICHCAT[fMich](d) && (fCat==='全部'||d.cat===fCat) && (fRt==='全部'||d.ruleType===fRt) && (fLv==='全部'||String(d.level)===fLv) && (fCathay==='全部'||d.cathay===fCathay||(d.cards||[]).includes(fCathay)))}
+function pool(){return DATA.filter(d=>HoursFilter.includes(d) && !d.closed && (d.city==='台北'||d.city==='新北') && MICHCAT[fMich](d) && (fCat==='全部'||d.cat===fCat) && (fRt==='全部'||d.ruleType===fRt) && (fLv==='全部'||String(d.level)===fLv) && (fCathay==='全部'||d.cathay===fCathay||(d.cards||[]).includes(fCathay)))}
 function inSel(d){const as=areasOf(d); return as.some(a=>SEL.has(a))||(!as.length&&SEL.has(d.multi?MUL:UNK))}
 function countIf(m,c,l){const s=[fMich,fCat,fLv]; fMich=m; fCat=c; fLv=l; const P=pool(); [fMich,fCat,fLv]=s; return SEL.size?P.filter(inSel).length:P.length}  // 類別、種類按鈕的店數：按下後清單會列的間數（沿用其他篩選；有勾選區時只算勾選的區，沒勾區時算雙北全部）
 function counts(list){const c={}; for(const d of list){const as=areasOf(d); if(!as.length){const k=d.multi?MUL:UNK; c[k]=(c[k]||0)+1;} for(const a of as) c[a]=(c[a]||0)+1;} return c}
@@ -361,6 +366,7 @@ function render(){
 }
 function readHash(){let h=''; try{h=decodeURIComponent(location.hash.slice(1))}catch(e){return} if(!h) return; const [ds,m,c,r,k,lv]=h.split('|');
   if(m&&Object.prototype.hasOwnProperty.call(MICHCAT,m)) fMich=m; setAll(); ds.split(',').filter(Boolean).forEach(a=>{if((ORDER.includes(a)||a===UNK||a===MUL)&&ALLCOUNT[a]) SEL.add(a)}); if(c&&CATS.includes(c)) fCat=c; if(r&&RTS.includes(r)) fRt=r; if(k==='vip'||k==='general'||CKS.includes(k)) fCathay=k; if(!NOCAT.has(fMich)&&lv&&LVS.includes(lv)) fLv=lv; }
+HoursFilter.bind(()=>{if(DATA.length) render()});
 window.addEventListener('hashchange',()=>{SEL.clear(); fMich='全部'; fCat='全部'; fRt='全部'; fCathay='全部'; fLv='全部'; readHash(); setAll(); if(DATA.length) render();});
 
 Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),

@@ -82,7 +82,11 @@ footer{max-width:960px;margin:34px auto 0;padding:18px 4px 10px;border-top:1px s
 footer b{color:var(--sub)}
 footer a{color:#8fb3e8}
 .empty{text-align:center;color:var(--dim);padding:40px 0;font-size:.85rem}
+.time-filter{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin:4px 0 8px;font-size:.83rem;color:var(--sub)}
+.time-filter input,.time-filter button{color-scheme:dark;font:inherit;background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:7px;padding:5px 8px;max-width:100%;box-sizing:border-box}
+.time-filter button{cursor:pointer}.time-filter small{color:var(--dim)}
 </style>
+<script src="hours-filter.js"></script>
 </head>
 <body>
 <header>
@@ -103,6 +107,7 @@ footer a{color:#8fb3e8}
 
 <div class="wrap">
   <div class="controls">
+    <div class="time-filter"><label for="openAt">營業時間</label><input id="openAt" type="datetime-local" aria-describedby="timeHint"><button type="button" id="clearTime" hidden>清除時間</button><small id="timeHint">台灣時間 · 含待確認店家</small></div>
     <input class="search" id="q" type="search" placeholder="搜尋店名、地區、地址、500盤／500碗菜色、500甜品項⋯">
     <div class="chiprow" id="kindRow"></div>
     <div class="chiprow" id="cityRow"></div>
@@ -2648,10 +2653,10 @@ function render(){
     year: d=>yearOK(fKind,fYear,d),
   };
   const hit = d=>!q || (d.name+' '+(d.names||[]).join(' ')+' '+d.city+' '+(d.addr||'')+' '+(d.dishes||[]).map(x=>x.n).join(' ')+' '+(d.bdishes||[]).map(x=>x.n).join(' ')+' '+(d.bowls||[]).map(x=>x.name).join(' ')+' '+(d.sdishes||[]).map(x=>x.n).join(' ')+' '+(d.sweets||[]).map(x=>x.name).join(' ')).toLowerCase().includes(q);
-  const base = skip=>DATA.filter(d=>hit(d) && Object.keys(F).every(k=>k===skip||F[k](d)));
+  const base = skip=>DATA.filter(d=>HoursFilter.includes(d) && hit(d) && Object.keys(F).every(k=>k===skip||F[k](d)));
   const tally = (skip,test)=>{const b=base(skip); return it=>it==='全部'? b.length : b.filter(d=>test(it,d)).length;};
   // 分類 chip 的店數＝點下去後的筆數：年份依該分類解讀，該分類沒有這個年份時會重設為「全部」
-  const kindCnt = k=>{const y=yearsK(k).includes(fYear)? fYear : '全部'; return DATA.filter(d=>hit(d) && F.city(d) && KIND[k](d) && yearOK(k,y,d)).length;};
+  const kindCnt = k=>{const y=yearsK(k).includes(fYear)? fYear : '全部'; return DATA.filter(d=>HoursFilter.includes(d) && hit(d) && F.city(d) && KIND[k](d) && yearOK(k,y,d)).length;};
   chips('kindRow',Object.keys(KIND),fKind,v=>{fKind=v; history.replaceState(null,'',HASH[v]?'#'+HASH[v]:location.pathname+location.search);},kindCnt);
   chips('cityRow',cities,fCity,v=>fCity=v,tally('city',(it,d)=>d.city===it));
   chips('yearRow',years,fYear,v=>fYear=v,tally('year',(it,d)=>it==='兩屆以上'? two(d) : yrs(d).includes(+it)),it=>it==='全部'||it==='兩屆以上'?it:it+' 年');
@@ -2668,6 +2673,7 @@ function render(){
   document.getElementById('cnt').textContent=`顯示 ${shown.length} / ${list.length} 間`;
 }
 
+HoursFilter.bind(()=>{showAll=false;render();});
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();showAll=false;render();});
 document.getElementById('moreBtn').onclick=()=>{showAll=true;render();};
 document.getElementById('stTotal').textContent=DATA.length;
