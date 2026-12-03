@@ -1,9 +1,11 @@
 const GuideLists = (() => {
   const labels = {asia50:'亞洲 50 最佳餐廳', world50:'世界 50 最佳餐廳', pearl:'黑珍珠餐廳指南'};
   const tiers={top:'正式榜（1–50）',extended:'官方延伸榜（51 名起）'};
+  const recordedGuides=new Set(Object.values(GUIDE_DATA.stores).flatMap(store=>store.records.map(entry=>entry.guide)));
+  const guideOptions=Object.entries(labels).filter(([key])=>recordedGuides.has(key));
   const years={};
-  for (const [key,coverage] of Object.entries(GUIDE_DATA.coverage)) {
-    years[key]=coverage.editions.map(e=>String(e.year)).sort((a,b)=>b-a);
+  for (const [key] of guideOptions) {
+    years[key]=GUIDE_DATA.coverage[key].editions.map(e=>String(e.year)).sort((a,b)=>b-a);
   }
   years['']=[...new Set(Object.values(years).flat())].sort((a,b)=>b-a);
   let selection={guide:'',year:'',tier:''};
@@ -64,13 +66,15 @@ const GuideLists = (() => {
       '<div id="guideYear" class="guide-row" role="group" aria-label="榜單年度" data-field="year"></div>';
     const yearRow=root.querySelector('#guideYear');
     const tierRow=root.querySelector('#guideTier');
-    root.querySelector('#guideChoice').innerHTML=buttons([['','全部榜單'],...Object.entries(labels)]);
+    root.querySelector('#guideChoice').innerHTML=buttons([['','全部榜單'],...guideOptions]);
     tierRow.innerHTML=buttons([['','全部名次'],...Object.entries(tiers)]);
     const params=new URLSearchParams(archive?location.search:'');
     const guide=params.get('guide');
-    if (Object.hasOwn(labels,guide)) selection.guide=guide;
-    if (years[selection.guide].includes(params.get('year'))) selection.year=params.get('year');
-    if (hasTiers(selection.guide) && Object.hasOwn(tiers,params.get('tier'))) selection.tier=params.get('tier');
+    if (!guide || Object.hasOwn(years,guide)) {
+      selection.guide=guide || '';
+      if (years[selection.guide].includes(params.get('year'))) selection.year=params.get('year');
+      if (hasTiers(selection.guide) && Object.hasOwn(tiers,params.get('tier'))) selection.tier=params.get('tier');
+    }
     function sync(guideChanged) {
       if (guideChanged) {
         yearRow.innerHTML=buttons([['','全部年度'],...years[selection.guide].map(y=>[y,y])]);
