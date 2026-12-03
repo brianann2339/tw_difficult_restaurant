@@ -124,7 +124,8 @@ footer b{color:var(--sub)}
 </style>
 <link rel="stylesheet" href="distance-filter.css">
 <script src="hours-filter.js?v=2"></script>
-<script src="distance-filter.js?v=2"></script>
+<script src="distance-filter.js?v=3"></script>
+<script src="restaurant-sort.js"></script>
 </head>
 <body>
 <header>
@@ -149,6 +150,7 @@ footer b{color:var(--sub)}
   <div class="controls">
     <div class="time-filter"><label for="openAt">營業時間</label><input id="openAt" type="datetime-local" aria-describedby="timeHint"><button type="button" id="clearTime" hidden>清除時間</button><small id="timeHint">台灣時間 · 含待確認店家</small></div>
     <div id="distanceFilter" class="distance-filter"></div>
+    <div id="sortControl" class="distance-filter"></div>
     <input class="search" id="q" type="search" placeholder="搜尋店名、料理、地區、500盤／500碗菜色、500甜品項⋯">
     <div class="chiprow" id="michRow"></div>
     <div class="chiprow" id="p500Row"></div>
@@ -1257,8 +1259,9 @@ function mtext(ys){   // 米其林歷屆：[2020,2021,2022,2023] →「2020–21
 }
 function cardBadges(d){ return (d.cards||[]).filter(k=>CARDS[k]).map(k=>`<span class="b ccard" title="${CARDS[k][1]}">${CARDS[k][0]}</span>`).join(''); }
 function card(d){
-  const distance=DistanceFilter.label(d,DistanceFilter.active()?fCity:undefined);
-  const city=DistanceFilter.cityLabel(d,fCity);
+  const byDistance=RestaurantSort.mode()==='distance';
+  const distance=DistanceFilter.label(d,DistanceFilter.active()||byDistance?fCity:undefined);
+  const city=DistanceFilter.cityLabel(d,fCity,byDistance);
   const lv = d.closed? `<span class="b bclosed">已歇業</span>` : `<span class="b ${LV[d.level][1]}">${LV[d.level][0]}</span>`;
   const rt = d.closed||!RT[d.ruleType]? '' : `<span class="b rt">${RT[d.ruleType]}</span>`;
   const aw = d.awards? `<span class="b aw">🏆 ${esc(d.awards)}</span>`:'';
@@ -1309,6 +1312,7 @@ function buildCal(){
 }
 
 function render(){
+  RestaurantSort.sync();
   const cities=['全部',...DistanceFilter.cityNames(ACTIVE)];
   const cats=['全部',...new Set(ACTIVE.map(d=>d.cat).filter(Boolean))];
   const rts=['全部',...Object.keys(RT).filter(k=>ACTIVE.some(d=>d.ruleType===k)).map(k=>RT[k])];
@@ -1337,6 +1341,7 @@ function render(){
   chips('lvRow',lvs,fLv,v=>fLv=v,tally('lv',(it,d)=>(LV[d.level]||[])[0]===it));
   chips('cathayRow',cks,fCathay,v=>fCathay=v,tally('cathay',(it,d)=>CATHAYCAT[it](d)));
   const list = base(null).sort((a,b)=> (b.level-a.level) || ((b.p500?b.p500.length:0)-(a.p500?a.p500.length:0)) || ((b.b500?b.b500.length:0)-(a.b500?a.b500.length:0)) || ((b.s500||[]).length-(a.s500||[]).length));
+  RestaurantSort.apply(list,fCity);
   const shown = (showAll||list.length<=RENDER_LIMIT)? list : list.slice(0,RENDER_LIMIT);
   document.getElementById('grid').innerHTML=shown.map(card).join('');
   document.getElementById('empty').style.display=list.length?'none':'block';
@@ -1352,9 +1357,10 @@ function visitFilterChanged(){
 }
 HoursFilter.bind(visitFilterChanged);
 DistanceFilter.bind(()=>{
-  document.getElementById('gridClosed').innerHTML=CLOSED.map(card).join('');
   visitFilterChanged();
+  document.getElementById('gridClosed').innerHTML=CLOSED.map(card).join('');
 });
+RestaurantSort.bind(visitFilterChanged);
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();showAll=false;render();});
 document.getElementById('moreBtn').onclick=()=>{showAll=true;render();};
 document.getElementById('stTotal').textContent=ACTIVE.length;

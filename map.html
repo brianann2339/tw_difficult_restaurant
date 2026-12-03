@@ -124,7 +124,8 @@ footer a{color:var(--sub)}
 </style>
 <link rel="stylesheet" href="distance-filter.css">
 <script src="hours-filter.js?v=2"></script>
-<script src="distance-filter.js?v=2"></script>
+<script src="distance-filter.js?v=3"></script>
+<script src="restaurant-sort.js"></script>
 </head>
 <body>
 <header>
@@ -146,6 +147,7 @@ footer a{color:var(--sub)}
   <div class="ctl">
     <div class="time-filter"><label for="openAt">營業時間</label><input id="openAt" type="datetime-local" aria-describedby="timeHint"><button type="button" id="clearTime" hidden>清除時間</button><small id="timeHint">台灣時間 · 含待確認店家</small></div>
     <div id="distanceFilter" class="distance-filter"></div>
+    <div id="sortControl" class="distance-filter"></div>
     <div class="row"><span class="lbl">台北市</span><div class="chips" id="chipsTpe"></div><button class="mini" type="button" data-all="台北">全選</button></div>
     <div class="row"><span class="lbl">新北市</span><div class="chips" id="chipsNtp"></div><button class="mini" type="button" data-all="新北">全選</button></div>
     <div class="row" id="rowUnk" hidden><span class="lbl">其他</span><div class="chips" id="chipsUnk"></div></div>
@@ -389,19 +391,21 @@ function card(d){
 }
 const sortFn=(a,b)=>((b.level||0)-(a.level||0))||((b.p500?b.p500.length:0)-(a.p500?a.p500.length:0))||((b.b500?b.b500.length:0)-(a.b500?a.b500.length:0))||((b.s500?b.s500.length:0)-(a.s500?a.s500.length:0))||a.name.localeCompare(b.name,'zh-Hant');
 function render(){
+  RestaurantSort.sync();
   updateMapAreas(); refreshMap(); renderChips();
   const P=pool(); const selected=[...ORDER,MUL,UNK].filter(a=>SEL.has(a));
-  const byDistance=DistanceFilter.active();
+  const mode=RestaurantSort.mode(), showAllAreas=DistanceFilter.active()||mode==='distance';
   const list=P.filter(inSel);
   const listEl=document.getElementById('list');
-  if(byDistance){
-    listEl.innerHTML=list.length?`<div class="grid">${list.sort(sortFn).map(card).join('')}</div>`:'<div class="empty">此距離與篩選條件下沒有餐廳。</div>';
+  if(showAllAreas||(selected.length&&mode!=='default')){
+    RestaurantSort.apply(list.sort(sortFn),distanceDistricts);
+    listEl.innerHTML=list.length?`<div class="grid">${list.map(card).join('')}</div>`:`<div class="empty">${DistanceFilter.active()?'此距離與篩選條件下沒有餐廳。':'此篩選條件下沒有餐廳。'}</div>`;
   } else {
     listEl.innerHTML=selected.map(a=>{const g=P.filter(d=>a===UNK||a===MUL?!areasOf(d).length&&!!d.multi===(a===MUL):areasOf(d).includes(a)).sort(sortFn);
       return `<div class="sect">${a===UNK||a===MUL?a:a+'區'}<small>${CITY_OF[a]||''}${CITY_OF[a]?'市・':''}${g.length} 間${fLabel()?'（'+fLabel()+'）':''}</small></div>`+(g.length?`<div class="grid">${g.map(card).join('')}</div>`:`<div class="note" style="padding:4px 2px 10px">此篩選條件在本區沒有收錄餐廳</div>`)}).join('');
   }
-  document.getElementById('empty').style.display=selected.length||byDistance?'none':'block';
-  document.getElementById('cnt').innerHTML=selected.length?`已勾選 <b>${selected.length}</b> 區・共 <b>${list.length}</b> 間${fLabel()?'（'+fLabel()+'）':''}`:byDistance?`雙北共 <b>${list.length}</b> 間符合條件`:`尚未勾選（雙北共 ${P.length} 間${fLabel()?'・'+fLabel():''}）`;
+  document.getElementById('empty').style.display=selected.length||showAllAreas?'none':'block';
+  document.getElementById('cnt').innerHTML=selected.length?`已勾選 <b>${selected.length}</b> 區・共 <b>${list.length}</b> 間${fLabel()?'（'+fLabel()+'）':''}`:showAllAreas?`雙北共 <b>${list.length}</b> 間符合條件`:`尚未勾選（雙北共 ${P.length} 間${fLabel()?'・'+fLabel():''}）`;
   const hp=[selected.join(','),fMich!=='全部'?fMich:'',fCat!=='全部'?fCat:'',fRt!=='全部'?fRt:'',fCathay!=='全部'?fCathay:'',fLv!=='全部'?fLv:'']; while(hp.length>1&&!hp[hp.length-1]) hp.pop();  // 區|類別|種類|訂位規則|國泰或信用卡|難度
   const h=hp.join('|'); history.replaceState(null,'',h?'#'+encodeURIComponent(h):location.pathname+location.search);
 }
@@ -410,6 +414,7 @@ function readHash(){let h=''; try{h=decodeURIComponent(location.hash.slice(1))}c
 function visitFilterChanged(){if(DATA.length) render();}
 HoursFilter.bind(visitFilterChanged);
 DistanceFilter.bind(visitFilterChanged);
+RestaurantSort.bind(visitFilterChanged);
 window.addEventListener('hashchange',()=>{SEL.clear(); fMich='全部'; fCat='全部'; fRt='全部'; fCathay='全部'; fLv='全部'; readHash(); setAll(); if(DATA.length) render();});
 
 Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),

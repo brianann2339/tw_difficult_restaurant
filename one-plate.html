@@ -88,7 +88,8 @@ footer a{color:#8fb3e8}
 </style>
 <link rel="stylesheet" href="distance-filter.css">
 <script src="hours-filter.js?v=2"></script>
-<script src="distance-filter.js?v=2"></script>
+<script src="distance-filter.js?v=3"></script>
+<script src="restaurant-sort.js"></script>
 </head>
 <body>
 <header>
@@ -111,6 +112,7 @@ footer a{color:#8fb3e8}
   <div class="controls">
     <div class="time-filter"><label for="openAt">營業時間</label><input id="openAt" type="datetime-local" aria-describedby="timeHint"><button type="button" id="clearTime" hidden>清除時間</button><small id="timeHint">台灣時間 · 含待確認店家</small></div>
     <div id="distanceFilter" class="distance-filter"></div>
+    <div id="sortControl" class="distance-filter"></div>
     <input class="search" id="q" type="search" placeholder="搜尋店名、地區、地址、500盤／500碗菜色、500甜品項⋯">
     <div class="chiprow" id="kindRow"></div>
     <div class="chiprow" id="cityRow"></div>
@@ -2617,8 +2619,9 @@ const CATHAY={vip:['國泰VIP','cvip','國泰世華 × inline 卡友專屬訂位
 function cathayBadge(d){ const c=CATHAY[d.cathay]; return c?`<span class="b ${c[1]}" title="${c[2]}">${c[0]}</span>`:''; }
 function cardBadges(d){ return (d.cards||[]).filter(k=>CARDS[k]).map(k=>`<span class="b ccard" title="${CARDS[k][1]}">${CARDS[k][0]}</span>`).join(''); }
 function card(d){
-  const distance=DistanceFilter.label(d,DistanceFilter.active()?fCity:undefined);
-  const city=DistanceFilter.cityLabel(d,fCity);
+  const byDistance=RestaurantSort.mode()==='distance';
+  const distance=DistanceFilter.label(d,DistanceFilter.active()||byDistance?fCity:undefined);
+  const city=DistanceFilter.cityLabel(d,fCity,byDistance);
   const p5 = PN(d)? `<span class="b p500">🍽 500盤 1盤·${d.p500.map(yy).join('·')}</span>`:'';
   const b5 = BN(d)? `<span class="b b500">🥣 500碗 1碗·${d.b500.map(yy).join('·')}</span>`:'';
   const s5 = KIND['500甜'](d)? `<span class="b s500">🍰 500甜 1甜·${d.s500.map(yy).join('·')}</span>`:'';
@@ -2642,6 +2645,7 @@ function card(d){
 }
 
 function render(){
+  RestaurantSort.sync();
   // 「兩屆以上」只計同一榜單的入選屆數
   const fields = k=>k==='全部'?Object.values(AWARD_YEARS):[AWARD_YEARS[k]];
   const yrsK = (k,d)=>fields(k).flatMap(field=>d[field]||[]);
@@ -2672,6 +2676,7 @@ function render(){
     const field=AWARD_YEARS[fKind];
     list.sort((a,b)=>b[field].length-a[field].length||b[field][b[field].length-1]-a[field][a[field].length-1]);
   }
+  RestaurantSort.apply(list,fCity);
   const shown = (showAll||list.length<=RENDER_LIMIT)? list : list.slice(0,RENDER_LIMIT);
   document.getElementById('grid').innerHTML=shown.map(card).join('');
   document.getElementById('empty').style.display=list.length?'none':'block';
@@ -2683,6 +2688,7 @@ function render(){
 function visitFilterChanged(){showAll=false;render();}
 HoursFilter.bind(visitFilterChanged);
 DistanceFilter.bind(visitFilterChanged);
+RestaurantSort.bind(visitFilterChanged);
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();showAll=false;render();});
 document.getElementById('moreBtn').onclick=()=>{showAll=true;render();};
 document.getElementById('stTotal').textContent=DATA.length;

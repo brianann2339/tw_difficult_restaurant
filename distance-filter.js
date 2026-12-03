@@ -30,6 +30,13 @@ const DistanceFilter = (() => {
 
   function active() { return !!position && range !== 'all'; }
 
+  function hasPosition() { return !!position; }
+
+  function nearestKm(store, scope) {
+    if (!position) return null;
+    return nearest(store, scope === '全部' ? undefined : scope)?.km ?? null;
+  }
+
   function inRange(km) {
     return km <= Number(range);
   }
@@ -51,8 +58,9 @@ const DistanceFilter = (() => {
     return names;
   }
 
-  function cityLabel(store, city) {
-    return active() ? nearest(store, city === '全部' ? undefined : city)?.city || store.city : store.city;
+  function cityLabel(store, city, byDistance = false) {
+    if (!position || (!active() && !byDistance)) return store.city;
+    return nearest(store, city === '全部' ? undefined : city)?.city || store.city;
   }
 
   function areas(store) {
@@ -166,5 +174,5 @@ const DistanceFilter = (() => {
       render();
     };
   }
-  return {bind, active, includes, label, areas, inCity, cityNames, cityLabel};
+  return {bind, active, hasPosition, nearestKm, includes, label, areas, inCity, cityNames, cityLabel};
 })();
