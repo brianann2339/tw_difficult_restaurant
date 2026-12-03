@@ -1,0 +1,16 @@
+#guideFilter{min-width:0}
+.guide-line{display:flex;align-items:center;gap:10px}
+.guide-row{display:flex;align-items:center;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:2px 0 6px}
+.guide-row[hidden]{display:none}
+.guide-row .chip{flex:0 0 auto;white-space:nowrap;cursor:pointer;font:inherit;font-size:.76rem;line-height:1.3;color:var(--sub);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.guide-row .chip:hover{border-color:var(--acc2)}
+.guide-row .chip.on{background:var(--acc,#e8843c);border-color:var(--acc,#e8843c);color:#1a120a;font-weight:700}
+.guide-row .chip i{font-style:normal;color:var(--dim,#b0a596);font-size:.68rem;margin-left:3px}
+.guide-row .chip.on i{color:#4a2a12}
+.guide-row .chip:focus-visible{outline:2px solid var(--acc2);outline-offset:-2px}
+.guide-archive{flex:none;color:var(--acc2);font-size:.76rem;text-underline-offset:2px}
+.guide-asia50{background:#24363c;color:#95dce6}
+.guide-world50{background:#302944;color:#d7bafa}
+.guide-pearl{background:#343143;color:#e2d3f3}
+main #guideFilter .guide-row{flex-wrap:wrap}
+@media(max-height:700px){.controls:has(#guideFilter){position:static}}

@@ -123,11 +123,12 @@ footer b{color:var(--sub)}
 .time-filter button{cursor:pointer}.time-filter small{color:var(--dim)}
 </style>
 <link rel="stylesheet" href="distance-filter.css?v=2">
+<link rel="stylesheet" href="guide-lists.css">
 <script src="hours-filter.js?v=2"></script>
 <script src="distance-filter.js?v=4"></script>
 <script src="restaurant-sort.js?v=2"></script>
 <script src="guide-data.js"></script>
-<script src="guide-lists.js"></script>
+<script src="guide-lists.js?v=2"></script>
 </head>
 <body>
 <header>
@@ -153,10 +154,10 @@ footer b{color:var(--sub)}
     <div class="time-filter"><label for="openAt">營業時間</label><input id="openAt" type="datetime-local" aria-describedby="timeHint"><button type="button" id="clearTime" hidden>清除時間</button><small id="timeHint">台灣時間 · 含待確認店家</small></div>
     <div id="distanceFilter" class="distance-filter"></div>
     <div id="sortControl" class="distance-filter"></div>
-    <div id="guideFilter" class="distance-filter"></div>
     <input class="search" id="q" type="search" placeholder="搜尋店名、料理、地區、500盤／500碗菜色、500甜品項⋯">
     <div class="chiprow" id="michRow"></div>
     <div class="chiprow" id="p500Row"></div>
+    <div id="guideFilter"></div>
     <div class="chiprow" id="cityRow"></div>
     <div class="chiprow" id="catRow"></div>
     <div class="chiprow" id="rtRow"></div>
@@ -1289,7 +1290,7 @@ function card(d){
     <div class="chead"><div><div class="cname">${esc(d.name)}</div><div class="cen">${esc(d.en||'')}</div></div>
       <span class="citypill">${esc(city)}</span></div>
     <div class="ctype">${esc(d.type)}${d.dist? ' ・ '+esc(d.dist):''}</div>
-    <div class="badges">${mb}${mp}${p5}${b5}${s5}${lv}${rt}${aw}${cathayBadge(d)}${cardBadges(d)}</div>
+    <div class="badges">${mb}${mp}${p5}${b5}${s5}${GuideLists.badges(d)}${lv}${rt}${aw}${cathayBadge(d)}${cardBadges(d)}</div>
     <div class="rule"><b>${d.closed?'':'放位規則:'}</b>${esc(d.rule)}</div>
     ${distance?`<div class="distance-label">${esc(distance)}</div>`: ''}
     ${hoursLine(d)}
@@ -1339,7 +1340,10 @@ function render(){
     cathay: d=>fCathay==='全部'||CATHAYCAT[fCathay](d),
   };
   const hit = d=>linkedShop ? d.id===linkedShop.id : !q || (d.name+(d.en||'')+d.type+(d.city||'')+(d.dist||'')+(d.awards||'')+d.rule+(d.note||'')+(d.dishes? ' '+d.dishes.map(x=>x.n).join(' '):'')+(d.bdishes? ' '+d.bdishes.map(x=>x.n).join(' '):'')+' '+(d.sdishes||[]).map(x=>x.n).join(' ')+' '+(d.sweets||[]).map(x=>x.name).join(' ')).toLowerCase().includes(q);
-  const base = skip=>ACTIVE.filter(d=>GuideLists.includes(d) && HoursFilter.includes(d) && hit(d) && Object.keys(F).every(k=>k===skip||F[k](d)));
+  const candidates = skip=>ACTIVE.filter(d=>HoursFilter.includes(d) && hit(d) && Object.keys(F).every(k=>k===skip||F[k](d)));
+  const base = skip=>candidates(skip).filter(GuideLists.includes);
+  const guideCandidates=candidates(null);
+  GuideLists.updateCounts(guideCandidates);
   // 某一列標籤的店數＝套用搜尋與其他各列目前的選擇後，再加上這個標籤
   const tally = (skip,test)=>{const b=base(skip); return it=>it==='全部'? b.length : b.filter(d=>test(it,d)).length;};
   chips('michRow',['全部','星級','推薦','餐盤／入選（歷屆）','必比登','非米其林'],fMich,v=>fMich=v,tally('mich',(it,d)=>MICHCAT[it](d)));
@@ -1354,7 +1358,7 @@ function render(){
   document.getElementById('closedSect').hidden=!closed.length || !!document.getElementById('openAt').value || DistanceFilter.active();
   document.getElementById('closedCnt').textContent=closed.length+' 間';
   document.getElementById('gridClosed').innerHTML=closed.map(card).join('');
-  const list = base(null).sort((a,b)=> (b.level-a.level) || ((b.p500?b.p500.length:0)-(a.p500?a.p500.length:0)) || ((b.b500?b.b500.length:0)-(a.b500?a.b500.length:0)) || ((b.s500||[]).length-(a.s500||[]).length));
+  const list = guideCandidates.filter(GuideLists.includes).sort((a,b)=> (b.level-a.level) || ((b.p500?b.p500.length:0)-(a.p500?a.p500.length:0)) || ((b.b500?b.b500.length:0)-(a.b500?a.b500.length:0)) || ((b.s500||[]).length-(a.s500||[]).length));
   RestaurantSort.apply(list,fCity);
   const shown = (showAll||list.length<=RENDER_LIMIT)? list : list.slice(0,RENDER_LIMIT);
   document.getElementById('grid').innerHTML=shown.map(card).join('');

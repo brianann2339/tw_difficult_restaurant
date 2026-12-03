@@ -9,18 +9,20 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 "PingFang TC","Microsoft JhengHei",system-ui,sans-serif}main{max-width:850px;margin:auto;padding:28px 16px 60px}h1{font-size:clamp(1.45rem,4vw,2.05rem);margin:20px 0 12px}a{color:var(--acc2);text-underline-offset:3px}nav{font-size:.9rem}#guideFilter{padding:10px 0;border-block:1px solid var(--line)}#coverage,#count,.city{color:var(--sub);font-size:.87rem}.city{display:block}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 5px;border-bottom:1px solid var(--line)}th{color:var(--sub);font-size:.8rem}td:first-child{font-variant-numeric:tabular-nums}td:last-child{min-width:5rem}td a{display:inline-block}.status{color:#edae99}@media(max-width:550px){main{padding:16px 10px}table{font-size:.82rem}th,td{padding:8px 3px}.city{font-size:.75rem}}
 </style>
 <link rel="stylesheet" href="distance-filter.css?v=2">
-<script src="guide-data.js"></script><script src="guide-lists.js"></script>
+<link rel="stylesheet" href="guide-lists.css">
+<script src="guide-data.js"></script><script src="guide-lists.js?v=2"></script>
 </head>
 <body><main>
 <nav><a href="index.html">← 餐廳圖鑑</a></nav>
 <h1>國際餐廳榜單・歷屆台灣入選</h1>
-<div id="guideFilter" class="distance-filter"></div>
+<div id="guideFilter"></div>
 <p id="coverage"></p><p id="count" aria-live="polite"></p>
 <table><thead><tr><th>年度</th><th>餐廳</th><th>榜單</th><th>名次／評等</th></tr></thead><tbody id="results"></tbody></table>
 </main>
 <script>
 const {escape,link,labels,rankText}=GuideLists;
 function render() {
+  GuideLists.updateCounts(Object.keys(GUIDE_DATA.stores).map(id=>({id})));
   const entries=[];
   for (const [id,store] of Object.entries(GUIDE_DATA.stores)) {
     for (const record of store.records) if (GuideLists.matches(record)) entries.push({id,store,record});

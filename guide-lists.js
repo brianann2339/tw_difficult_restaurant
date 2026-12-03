@@ -1,6 +1,12 @@
 const GuideLists = (() => {
   const labels = {asia50:'亞洲 50 最佳餐廳', world50:'世界 50 最佳餐廳', pearl:'黑珍珠餐廳指南'};
-  let guide, year, tier;
+  const tiers={top:'正式榜（1–50）',extended:'官方延伸榜（51 名起）'};
+  const years={};
+  for (const [key,coverage] of Object.entries(GUIDE_DATA.coverage)) {
+    years[key]=coverage.editions.map(e=>String(e.year)).sort((a,b)=>b-a);
+  }
+  years['']=[...new Set(Object.values(years).flat())].sort((a,b)=>b-a);
+  let selection={guide:'',year:'',tier:''};
 
   function escape(value) {
     return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -16,60 +22,103 @@ const GuideLists = (() => {
     return '第 '+rank+' 名'+(rank>50?'（延伸榜）':'（正式榜）');
   }
 
-  function matches(entry) {
-    return (!guide.value || guide.value===entry.guide) && (!year.value || Number(year.value)===entry.year) &&
-      (!tier.value || (tier.value==='extended')===(entry.rank>50));
+  function hasTiers(guide) {
+    return guide==='asia50' || guide==='world50';
+  }
+
+  function nextSelection(field,value) {
+    const next={...selection,[field]:value};
+    if (!years[next.guide].includes(next.year)) next.year='';
+    if (!hasTiers(next.guide)) next.tier='';
+    return next;
+  }
+
+  function matches(entry,filter=selection) {
+    return (!filter.guide || filter.guide===entry.guide) && (!filter.year || Number(filter.year)===entry.year) &&
+      (!filter.tier || (entry.rank!=null && (filter.tier==='extended')===(entry.rank>50)));
   }
 
   function includes(store) {
-    if (!guide.value && !year.value) return true;
-    return GUIDE_DATA.stores[store.id]?.records.some(matches) || false;
+    if (!selection.guide && !selection.year) return true;
+    return GUIDE_DATA.stores[store.id]?.records.some(entry=>matches(entry)) || false;
+  }
+
+  function updateCounts(stores) {
+    const records=stores.map(store=>GUIDE_DATA.stores[store.id]?.records).filter(Boolean);
+    for (const button of document.querySelectorAll('#guideFilter button')) {
+      const filter=nextSelection(button.parentElement.dataset.field,button.dataset.value);
+      const count=filter.guide || filter.year ? records.filter(entries=>entries.some(entry=>matches(entry,filter))).length : stores.length;
+      button.querySelector('i').textContent=count;
+    }
+  }
+
+  function buttons(options) {
+    return options.map(([value,label])=>'<button type="button" class="chip" data-value="'+value+'">'+escape(label)+' <i></i></button>').join('');
   }
 
   function bind(render, archive=false) {
     const root=document.getElementById('guideFilter');
-    root.innerHTML='<label for="guideChoice">國際榜單</label><select id="guideChoice"></select>'+
-      '<label for="guideYear">年度</label><select id="guideYear"></select>'+
-      '<select id="guideTier" aria-label="正式榜或延伸榜" hidden><option value="">全部名次</option><option value="top">正式榜（1–50）</option><option value="extended">官方延伸榜（51 名起）</option></select>'+
-      (archive?'':'<a href="guides.html">查看歷屆名單</a>');
-    guide=root.querySelector('#guideChoice');
-    year=root.querySelector('#guideYear');
-    tier=root.querySelector('#guideTier');
-    guide.add(new Option('全部榜單',''));
-    for (const [key,name] of Object.entries(labels)) guide.add(new Option(name,key));
-    function updateYears() {
-      tier.hidden=!['asia50','world50'].includes(guide.value);
-      if (tier.hidden) tier.value='';
-      const previous=year.value;
-      const guides=guide.value?[guide.value]:Object.keys(labels);
-      const years=new Set(guides.flatMap(k=>GUIDE_DATA.coverage[k].editions.map(e=>e.year)));
-      year.replaceChildren(new Option('全部年度',''));
-      for (const y of [...years].sort((a,b)=>b-a)) year.add(new Option(String(y),String(y)));
-      if (years.has(Number(previous))) year.value=previous;
-      year.disabled=!years.size;
-    }
+    root.innerHTML='<div class="guide-line"><div id="guideChoice" class="guide-row" role="group" aria-label="國際榜單" data-field="guide"></div>'+
+      (archive?'':'<a class="guide-archive" href="guides.html">歷屆名單</a>')+'</div>'+
+      '<div id="guideTier" class="guide-row" role="group" aria-label="榜單名次" data-field="tier" hidden></div>'+
+      '<div id="guideYear" class="guide-row" role="group" aria-label="榜單年度" data-field="year"></div>';
+    const yearRow=root.querySelector('#guideYear');
+    const tierRow=root.querySelector('#guideTier');
+    root.querySelector('#guideChoice').innerHTML=buttons([['','全部榜單'],...Object.entries(labels)]);
+    tierRow.innerHTML=buttons([['','全部名次'],...Object.entries(tiers)]);
     const params=new URLSearchParams(archive?location.search:'');
-    if (Object.hasOwn(labels,params.get('guide'))) guide.value=params.get('guide');
-    updateYears();
-    if ([...year.options].some(o=>o.value===params.get('year'))) year.value=params.get('year');
-    if (!tier.hidden && ['top','extended'].includes(params.get('tier'))) tier.value=params.get('tier');
-    function updateLink() {
+    const guide=params.get('guide');
+    if (Object.hasOwn(labels,guide)) selection.guide=guide;
+    if (years[selection.guide].includes(params.get('year'))) selection.year=params.get('year');
+    if (hasTiers(selection.guide) && Object.hasOwn(tiers,params.get('tier'))) selection.tier=params.get('tier');
+    function sync(guideChanged) {
+      if (guideChanged) {
+        yearRow.innerHTML=buttons([['','全部年度'],...years[selection.guide].map(y=>[y,y])]);
+        tierRow.hidden=!hasTiers(selection.guide);
+      }
+      for (const button of root.querySelectorAll('button')) {
+        const active=button.dataset.value===selection[button.parentElement.dataset.field];
+        button.classList.toggle('on',active);
+        button.setAttribute('aria-pressed',String(active));
+      }
       const href=archive?new URL(location.href):new URL('guides.html',location.href);
-      for (const [key,value] of [['guide',guide.value],['year',year.value],['tier',tier.value]]) {
+      for (const [key,value] of Object.entries(selection)) {
         if (value) href.searchParams.set(key,value);
         else href.searchParams.delete(key);
       }
-      if (archive) {
-        window.history.replaceState(null,'',href);
-      } else {
-        root.querySelector('a').href=href;
+      if (archive) window.history.replaceState(null,'',href);
+      else root.querySelector('a').href=href;
+    }
+    sync(true);
+    root.addEventListener('click',event=>{
+      const button=event.target.closest('button[data-value]');
+      if (!button) return;
+      const field=button.parentElement.dataset.field;
+      if (selection[field]===button.dataset.value) return;
+      selection=nextSelection(field,button.dataset.value);
+      sync(field==='guide');
+      render();
+    });
+  }
+
+  function badges(store) {
+    const entries=GUIDE_DATA.stores[store.id]?.records;
+    if (!entries) return '';
+    const names={asia50:'🌏 亞洲 50',world50:'🌐 世界 50',pearl:'💎 黑珍珠'};
+    const result=[];
+    for (const [guide,name] of Object.entries(names)) {
+      const yearsByTier=new Map();
+      for (const entry of entries.filter(e=>e.guide===guide)) {
+        const tier=guide==='pearl' || entry.rank==null?'':entry.rank<=50?' 正式榜':' 延伸榜';
+        if (!yearsByTier.has(tier)) yearsByTier.set(tier,new Set());
+        yearsByTier.get(tier).add(entry.year);
+      }
+      for (const tier of [' 正式榜',' 延伸榜','']) {
+        const years=yearsByTier.get(tier);
+        if (years) result.push('<span class="b guide-badge guide-'+guide+'">'+name+tier+'·'+years.size+'屆</span>');
       }
     }
-    function change() { updateLink();render(); }
-    updateLink();
-    guide.onchange=()=>{updateYears();change()};
-    year.onchange=change;
-    tier.onchange=change;
+    return result.join('');
   }
 
   function history(store) {
@@ -84,14 +133,14 @@ const GuideLists = (() => {
   }
 
   function coverageText() {
-    const key=guide.value;
+    const key=selection.guide;
     if (!key) return '';
     const c=GUIDE_DATA.coverage[key];
-    const e=c.editions.find(x=>x.year===Number(year.value));
+    const e=c.editions.find(x=>x.year===Number(selection.year));
     const note=e?.note || c.note || '';
     const sources=e?.sources || c.sources || [];
     return [escape(note),...sources.map(s=>link(s.url,s.label))].filter(Boolean).join(' · ');
   }
 
-  return {bind,includes,matches,history,coverageText,labels,rankText,escape,link};
+  return {bind,updateCounts,includes,matches,badges,history,coverageText,labels,rankText,escape,link};
 })();
