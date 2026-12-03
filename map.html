@@ -122,7 +122,9 @@ footer a{color:var(--sub)}
 .time-filter input,.time-filter button{color-scheme:dark;font:inherit;background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:7px;padding:5px 8px;max-width:100%;box-sizing:border-box}
 .time-filter button{cursor:pointer}.time-filter small{color:var(--dim)}
 </style>
-<script src="hours-filter.js"></script>
+<link rel="stylesheet" href="distance-filter.css">
+<script src="hours-filter.js?v=2"></script>
+<script src="distance-filter.js"></script>
 </head>
 <body>
 <header>
@@ -143,6 +145,7 @@ footer a{color:var(--sub)}
 
   <div class="ctl">
     <div class="time-filter"><label for="openAt">營業時間</label><input id="openAt" type="datetime-local" aria-describedby="timeHint"><button type="button" id="clearTime" hidden>清除時間</button><small id="timeHint">台灣時間 · 含待確認店家</small></div>
+    <div id="distanceFilter" class="distance-filter"></div>
     <div class="row"><span class="lbl">台北市</span><div class="chips" id="chipsTpe"></div><button class="mini" type="button" data-all="台北">全選</button></div>
     <div class="row"><span class="lbl">新北市</span><div class="chips" id="chipsNtp"></div><button class="mini" type="button" data-all="新北">全選</button></div>
     <div class="row" id="rowUnk" hidden><span class="lbl">其他</span><div class="chips" id="chipsUnk"></div></div>
@@ -187,14 +190,42 @@ const polys={}, labels={};
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function escA(s){return esc(s).replace(/"/g,'&quot;')}
 function fLabel(){const a=[fMich,fCat,fRt==='全部'?fRt:RT[fRt],fLv==='全部'?fLv:'難度'+LV[fLv][0],fCathay==='全部'?fCathay:(CATHAY[fCathay]||CARDS[fCathay])[0]].filter(x=>x!=='全部'); return esc(a.join('、'))}  // 目前篩選條件（類別、種類、訂位規則、難度、信用卡）的文字（已跳脫，可直接放進 HTML）
-function areasOf(d){return Array.isArray(d.area)? d.area : (d.area? [d.area] : [])}
-function pool(){return DATA.filter(d=>HoursFilter.includes(d) && !d.closed && (d.city==='台北'||d.city==='新北') && MICHCAT[fMich](d) && (fCat==='全部'||d.cat===fCat) && (fRt==='全部'||d.ruleType===fRt) && (fLv==='全部'||String(d.level)===fLv) && (fCathay==='全部'||d.cathay===fCathay||(d.cards||[]).includes(fCathay)))}
-function inSel(d){const as=areasOf(d); return as.some(a=>SEL.has(a))||(!as.length&&SEL.has(d.multi?MUL:UNK))}
-function countIf(m,c,l){const s=[fMich,fCat,fLv]; fMich=m; fCat=c; fLv=l; const P=pool(); [fMich,fCat,fLv]=s; return SEL.size?P.filter(inSel).length:P.length}  // 類別、種類按鈕的店數：按下後清單會列的間數（沿用其他篩選；有勾選區時只算勾選的區，沒勾區時算雙北全部）
-function counts(list){const c={}; for(const d of list){const as=areasOf(d); if(!as.length){const k=d.multi?MUL:UNK; c[k]=(c[k]||0)+1;} for(const a of as) c[a]=(c[a]||0)+1;} return c}
+function listedAreas(d){return Array.isArray(d.area)? d.area : (d.area? [d.area] : [])}
+function isTwinCity(d){return d.city==='台北'||d.city==='新北'}
+const mapAreas=new Map();
+function updateMapAreas(){
+  mapAreas.clear();
+  for(const d of DATA){
+    if(d.closed || !HoursFilter.includes(d)) continue;
+    const areas=DistanceFilter.areas(d);
+    if(areas===null){
+      if(isTwinCity(d) && DistanceFilter.includes(d,ORDER)) mapAreas.set(d,listedAreas(d));
+    } else {
+      const twin=areas.filter(a=>CITY_OF[a]);
+      if(twin.length) mapAreas.set(d,twin);
+    }
+  }
+}
+function areasOf(d){return mapAreas.get(d)||listedAreas(d)}
+function distanceDistricts(d){return SEL.size && areasOf(d).length?SEL:ORDER}
+function cardAreas(d){const a=areasOf(d); return DistanceFilter.active()&&SEL.size?a.filter(v=>SEL.has(v)):a}
+function cityLabel(d,areas){
+  if(!areas.length) return d.city;
+  if(areas.length===1) return (CITY_OF[areas[0]]||d.city)+'・'+areas[0]+'區';
+  return DistanceFilter.active()?[...new Set(areas.map(a=>CITY_OF[a]))].join('・'):d.city;
+}
+function pool(){return [...mapAreas.keys()].filter(d=>MICHCAT[fMich](d) && (fCat==='全部'||d.cat===fCat) && (fRt==='全部'||d.ruleType===fRt) && (fLv==='全部'||String(d.level)===fLv) && (fCathay==='全部'||d.cathay===fCathay||(d.cards||[]).includes(fCathay)))}
+function inSel(d){
+  const as=areasOf(d);
+  const selected=!SEL.size || as.some(a=>SEL.has(a)) || (!as.length&&SEL.has(d.multi?MUL:UNK));
+  return selected && DistanceFilter.includes(d,distanceDistricts(d));
+}
+function countIf(m,c,l){const s=[fMich,fCat,fLv]; fMich=m; fCat=c; fLv=l; const P=pool(); [fMich,fCat,fLv]=s; return P.filter(inSel).length}  // 類別、種類按鈕的店數：按下後清單會列的間數（沿用其他篩選；有勾選區時只算勾選的區，沒勾區時算雙北全部）
+function counts(list,areas=areasOf){const c={}; for(const d of list){const as=areas(d); if(!as.length){const k=d.multi?MUL:UNK; c[k]=(c[k]||0)+1;} for(const a of as) c[a]=(c[a]||0)+1;} return c}
 const ALLCOUNT={}; // 不分類別的店數（決定哪些區出現）：「全部」算主頁加名單頁；主頁各類別只算主頁；包含名單頁店家的榜單各算各的
-function setAll(){for(const k in ALLCOUNT) delete ALLCOUNT[k]; Object.assign(ALLCOUNT,counts(DATA.filter(d=>!d.closed&&(d.city==='台北'||d.city==='新北')&&(NOCAT.has(fMich)||fMich==='全部'? MICHCAT[fMich](d) : !d.op))))}
+function setAll(){for(const k in ALLCOUNT) delete ALLCOUNT[k]; Object.assign(ALLCOUNT,counts(DATA.filter(d=>!d.closed&&isTwinCity(d)&&(NOCAT.has(fMich)||fMich==='全部'? MICHCAT[fMich](d) : !d.op)),listedAreas))}
 let CUR={};         // 目前類別下各區店數（tooltip／填色／點擊用）
+function selectableArea(a){return ALLCOUNT[a] || CUR[a] || SEL.has(a)}
 function mapErr(msg){document.getElementById('map').insertAdjacentHTML('beforeend',`<div class="maperr">${msg}</div>`)}
 
 // ---- 地圖（Leaflet 載不到時只停用地圖，勾選列與清單照常）----
@@ -231,15 +262,15 @@ if(map) fetch('districts.geojson').then(r=>r.json()).then(gj=>{
 }).catch(e=>mapErr(`區界資料載入失敗（${esc(String(e))}）；仍可用下方勾選列。`));
 
 function refreshMap(){CUR=counts(pool()); if(!map) return; for(const name of ORDER){stylePoly(name); const m=labels[name]; if(!m) continue;
-  if(ALLCOUNT[name]){ if(!map.hasLayer(m)) m.addTo(map); setLabel(name,CUR[name]||0); } else if(map.hasLayer(m)) map.removeLayer(m); }}
+  if(selectableArea(name)){ if(!map.hasLayer(m)) m.addTo(map); setLabel(name,CUR[name]||0); } else if(map.hasLayer(m)) map.removeLayer(m); }}
 
 // ---- 勾選列 ----
 function chip(name,n,on){return `<button class="chip${on?' on':''}" type="button" data-d="${name}" aria-pressed="${on}">${name==UNK?UNK:name}<i>${n}</i></button>`}
-function renderChips(){const c=counts(pool());
-  const mk=lst=>lst.filter(a=>ALLCOUNT[a]).map(a=>chip(a,c[a]||0,SEL.has(a))).join('');
+function renderChips(){const c=CUR;
+  const mk=lst=>lst.filter(selectableArea).map(a=>chip(a,c[a]||0,SEL.has(a))).join('');
   document.getElementById('chipsTpe').innerHTML=mk(TPE)||'<span class="note">—</span>';
   document.getElementById('chipsNtp').innerHTML=mk(NTP)||'<span class="note">—</span>';
-  document.getElementById('rowUnk').hidden=!ALLCOUNT[UNK]&&!ALLCOUNT[MUL]; document.getElementById('chipsUnk').innerHTML=[MUL,UNK].filter(a=>ALLCOUNT[a]).map(a=>chip(a,c[a]||0,SEL.has(a))).join('');
+  document.getElementById('rowUnk').hidden=!selectableArea(UNK)&&!selectableArea(MUL); document.getElementById('chipsUnk').innerHTML=[MUL,UNK].filter(selectableArea).map(a=>chip(a,c[a]||0,SEL.has(a))).join('');
   document.getElementById('michRow').innerHTML=Object.keys(MICHCAT).map(k=>`<button class="chip${fMich===k?' on':''}" type="button" data-m="${k}" aria-pressed="${fMich===k}">${k}<i>${countIf(k,fCat,NOCAT.has(k)?'全部':fLv)}</i></button>`).join('');
   document.getElementById('catRow').innerHTML=['全部',...CATS].map(k=>`<button class="chip${fCat===k?' on':''}" type="button" data-c="${escA(k)}" aria-pressed="${fCat===k}">${esc(k)}<i>${countIf(fMich,k,fLv)}</i></button>`).join('');
   document.getElementById('rtRow').innerHTML=['全部',...RTS].map(k=>`<button class="chip${fRt===k?' on':''}" type="button" data-r="${k}" aria-pressed="${fRt===k}">${k==='全部'?k:RT[k]}</button>`).join('');
@@ -249,12 +280,12 @@ function renderChips(){const c=counts(pool());
 }
 document.querySelector('.ctl').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b||!DATA.length) return;  // 資料到之前不動作，免得清掉網址上的篩選
   if(b.dataset.d){toggle(b.dataset.d);return}
-  if(b.dataset.m){fMich=b.dataset.m; if(NOCAT.has(fMich)) fLv='全部'; setAll(); [...SEL].forEach(a=>{if(!ALLCOUNT[a]) SEL.delete(a)}); render();return}
+  if(b.dataset.m){fMich=b.dataset.m; if(NOCAT.has(fMich)) fLv='全部'; setAll(); [...SEL].forEach(a=>{if(!DistanceFilter.active()&&!ALLCOUNT[a]) SEL.delete(a)}); render();return}
   if(b.dataset.c){fCat=b.dataset.c;render();return}
   if(b.dataset.r){fRt=b.dataset.r;render();return}
   if(b.dataset.k){fCathay=b.dataset.k;render();return}
   if(b.dataset.l){fLv=b.dataset.l;render();return}
-  if(b.dataset.all){const lst=b.dataset.all==='台北'?TPE:NTP; lst.filter(a=>ALLCOUNT[a]).forEach(a=>SEL.add(a)); render();return}
+  if(b.dataset.all){const lst=b.dataset.all==='台北'?TPE:NTP; lst.filter(selectableArea).forEach(a=>SEL.add(a)); render();return}
   if(b.id==='clearBtn'){SEL.clear();render();}
 });
 
@@ -311,9 +342,10 @@ const CATHAY={vip:['國泰VIP','cvip','國泰世華 × inline 卡友專屬訂位
 function cathayBadge(d){ const c=CATHAY[d.cathay]; return c?`<span class="b ${c[1]}" title="${c[2]}">${c[0]}</span>`:''; }
 function cardBadges(d){ return (d.cards||[]).filter(k=>CARDS[k]).map(k=>`<span class="b ccard" title="${CARDS[k][1]}">${CARDS[k][0]}</span>`).join(''); }
 function opCard(d){
+  const distance=DistanceFilter.label(d,distanceDistricts(d));
   const yy=y=>'’'+String(y).slice(2);
-  const as=areasOf(d);
-  const pill=as.length===1?`${d.city}・${as[0]}區`:d.city;
+  const as=cardAreas(d);
+  const pill=cityLabel(d,as);
   const aka=d.names&&d.names.length?`<div class="cen">名單另作:${d.names.map(esc).join('、')}</div>`:'';
   const multi=d.multi?`<div class="note">📍 多分店（名單未標分店，得獎時是哪幾家未確認）${as.length?`；地圖列出查到的分店：${as.map(a=>a+'區').join('・')}`:''}</div>`:as.length>1?`<div class="note">📍 多區（分店或新舊址）：${as.map(a=>a+'區').join('・')}</div>`:'';
   const bs=[d.url?`<a class="btn book" href="${escA(d.url)}" target="_blank" rel="noopener">前往訂位頁 →</a>`:'',...(d.sns||[]).map(s=>`<a class="btn sns" href="${escA(s.url)}" target="_blank" rel="noopener">${esc(s.n)} →</a>`),
@@ -324,6 +356,7 @@ function opCard(d){
     <div class="badges">${d.p500&&d.p500.length?`<span class="b p500">🍽 500盤 1盤·${d.p500.map(yy).join('·')}</span>`:''}${d.b500&&d.b500.length?`<span class="b b500">🥣 500碗 1碗·${d.b500.map(yy).join('·')}</span>`:''}${sweetBadge(d)}${RT[d.ruleType]?`<span class="b rt">${RT[d.ruleType]}</span>`:''}${cathayBadge(d)}${cardBadges(d)}</div>
     ${d.chk?`<div class="meta"><span class="lbl">🏪 營業狀態(${esc(d.chk)} 查):</span>${ST[d.st]||''}</div>${d.opNote?`<div class="meta">📝 ${esc(d.opNote)}</div>`:''}<div class="rule"><b>訂位方式:</b>${esc(d.rule)}</div>`:''}
     ${d.addr?`<div class="meta"><span class="lbl">📮 地址(${d.addrYear} ${esc(d.addrSrc||'500盤')} 官方地圖):</span>${esc(d.addr)}</div>`:''}
+    ${distance?`<div class="distance-label">${esc(distance)}</div>`: ''}
     ${hoursLine(d)}
     ${d.s500&&d.cityNote?`<div class="note">📍 ${esc(d.cityNote)}</div>`:''}
     ${d.cat?`<div class="meta"><span class="lbl">🍴 種類:</span>${esc(d.cat)}${d.catSrc?`（${esc(d.catSrc)}）`:''}</div>`:''}
@@ -332,6 +365,7 @@ function opCard(d){
 }
 function card(d){
   if(d.op) return opCard(d);
+  const distance=DistanceFilter.label(d,distanceDistricts(d));
   const lv=LV[d.level]?`<span class="b ${LV[d.level][1]}">${LV[d.level][0]}</span>`:'';
   const rt=RT[d.ruleType]?`<span class="b rt">${RT[d.ruleType]}</span>`:'';
   const mb=d.mich?`<span class="b ${MICH[d.mich][1]}">${MICH[d.mich][0]}</span>`:'';
@@ -339,14 +373,15 @@ function card(d){
   const p5=d.p500?`<span class="b p500">🍽 500盤·${d.p500.length}屆</span>`:'';
   const b5=d.b500?`<span class="b b500">🥣 500碗·${d.b500.length}屆</span>`:'';
   const mp=d.mplate&&d.mplate.length? `<span class="b mplate" title="米其林指南 ${mtext(d.mplate)}">📕 米其林餐盤／入選·${d.mplate.length}屆</span>`:'';
-  const as=areasOf(d);
-  const pill=as.length===1?`${d.city}・${as[0]}區`:d.city;
+  const as=cardAreas(d);
+  const pill=cityLabel(d,as);
   const multi=as.length>1?`<div class="note">📍 多分店：${as.map(a=>a+'區').join('・')}</div>`:'';
   const btns=`<div class="actions">${d.url?`<a class="btn book" href="${d.url}" target="_blank" rel="noopener">前往訂位頁 →</a>`:d.sns&&d.sns.length?d.sns.map(s=>`<a class="btn sns" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.n)} →</a>`).join(''):`<span class="btn dis">${d.ruleType==='member'?'無公開訂位管道':d.ruleType==='walkin'?'現場候位':d.ruleType==='phone'?'電話訂位':d.ruleType?'見官方FB/IG公告':d.rule&&d.rule.startsWith('查不到')?'查不到訂位方式':'訂位方式未查證'}</span>`}${d.phone?(/[；;／\/]/.test(d.phone)?telBtns(d.phone):`<a class="btn tel" href="tel:${d.phone.replace(/[^0-9+]/g,'')}">☎ ${d.phone}</a>`):''}</div>`;
   return `<div class="card"><div class="chead"><div><div class="cname">${esc(d.name)}</div><div class="cen">${esc(d.en||'')}</div></div><span class="citypill">${pill}</span></div>
     <div class="ctype">${esc(d.type)}${d.dist?' ・ '+esc(d.dist):''}</div>
     <div class="badges">${mb}${mp}${p5}${b5}${sweetBadge(d)}${lv}${rt}${aw}${cathayBadge(d)}${cardBadges(d)}</div>
     <div class="rule"><b>放位規則:</b>${esc(d.rule)}</div>
+    ${distance?`<div class="distance-label">${esc(distance)}</div>`: ''}
     ${hoursLine(d)}
     ${d.price?`<div class="meta"><span class="lbl">💰 價位:</span>${esc(d.price)}　<span class="lbl">🎫 平台:</span>${esc(d.platform||'—')}</div>`:''}
     ${d.mplate&&d.mplate.length?`<div class="meta"><span class="lbl">📕 米其林指南:</span>${mtext(d.mplate)}</div>`:''}
@@ -354,24 +389,32 @@ function card(d){
 }
 const sortFn=(a,b)=>((b.level||0)-(a.level||0))||((b.p500?b.p500.length:0)-(a.p500?a.p500.length:0))||((b.b500?b.b500.length:0)-(a.b500?a.b500.length:0))||((b.s500?b.s500.length:0)-(a.s500?a.s500.length:0))||a.name.localeCompare(b.name,'zh-Hant');
 function render(){
-  renderChips(); refreshMap();
+  updateMapAreas(); refreshMap(); renderChips();
   const P=pool(); const selected=[...ORDER,MUL,UNK].filter(a=>SEL.has(a));
+  const byDistance=DistanceFilter.active();
   const list=P.filter(inSel);
-  document.getElementById('list').innerHTML=selected.map(a=>{const g=P.filter(d=>a===UNK||a===MUL?!areasOf(d).length&&!!d.multi===(a===MUL):areasOf(d).includes(a)).sort(sortFn);
-    return `<div class="sect">${a===UNK||a===MUL?a:a+'區'}<small>${CITY_OF[a]||''}${CITY_OF[a]?'市・':''}${g.length} 間${fLabel()?'（'+fLabel()+'）':''}</small></div>`+(g.length?`<div class="grid">${g.map(card).join('')}</div>`:`<div class="note" style="padding:4px 2px 10px">此篩選條件在本區沒有收錄餐廳</div>`)}).join('');
-  document.getElementById('empty').style.display=selected.length?'none':'block';
-  document.getElementById('cnt').innerHTML=selected.length?`已勾選 <b>${selected.length}</b> 區・共 <b>${list.length}</b> 間${fLabel()?'（'+fLabel()+'）':''}`:`尚未勾選（雙北共 ${P.length} 間${fLabel()?'・'+fLabel():''}）`;
+  const listEl=document.getElementById('list');
+  if(byDistance){
+    listEl.innerHTML=list.length?`<div class="grid">${list.sort(sortFn).map(card).join('')}</div>`:'<div class="empty">此距離與篩選條件下沒有餐廳。</div>';
+  } else {
+    listEl.innerHTML=selected.map(a=>{const g=P.filter(d=>a===UNK||a===MUL?!areasOf(d).length&&!!d.multi===(a===MUL):areasOf(d).includes(a)).sort(sortFn);
+      return `<div class="sect">${a===UNK||a===MUL?a:a+'區'}<small>${CITY_OF[a]||''}${CITY_OF[a]?'市・':''}${g.length} 間${fLabel()?'（'+fLabel()+'）':''}</small></div>`+(g.length?`<div class="grid">${g.map(card).join('')}</div>`:`<div class="note" style="padding:4px 2px 10px">此篩選條件在本區沒有收錄餐廳</div>`)}).join('');
+  }
+  document.getElementById('empty').style.display=selected.length||byDistance?'none':'block';
+  document.getElementById('cnt').innerHTML=selected.length?`已勾選 <b>${selected.length}</b> 區・共 <b>${list.length}</b> 間${fLabel()?'（'+fLabel()+'）':''}`:byDistance?`雙北共 <b>${list.length}</b> 間符合條件`:`尚未勾選（雙北共 ${P.length} 間${fLabel()?'・'+fLabel():''}）`;
   const hp=[selected.join(','),fMich!=='全部'?fMich:'',fCat!=='全部'?fCat:'',fRt!=='全部'?fRt:'',fCathay!=='全部'?fCathay:'',fLv!=='全部'?fLv:'']; while(hp.length>1&&!hp[hp.length-1]) hp.pop();  // 區|類別|種類|訂位規則|國泰或信用卡|難度
   const h=hp.join('|'); history.replaceState(null,'',h?'#'+encodeURIComponent(h):location.pathname+location.search);
 }
 function readHash(){let h=''; try{h=decodeURIComponent(location.hash.slice(1))}catch(e){return} if(!h) return; const [ds,m,c,r,k,lv]=h.split('|');
-  if(m&&Object.prototype.hasOwnProperty.call(MICHCAT,m)) fMich=m; setAll(); ds.split(',').filter(Boolean).forEach(a=>{if((ORDER.includes(a)||a===UNK||a===MUL)&&ALLCOUNT[a]) SEL.add(a)}); if(c&&CATS.includes(c)) fCat=c; if(r&&RTS.includes(r)) fRt=r; if(k==='vip'||k==='general'||CKS.includes(k)) fCathay=k; if(!NOCAT.has(fMich)&&lv&&LVS.includes(lv)) fLv=lv; }
-HoursFilter.bind(()=>{if(DATA.length) render()});
+  if(m&&Object.prototype.hasOwnProperty.call(MICHCAT,m)) fMich=m; setAll(); ds.split(',').filter(Boolean).forEach(a=>{if((ORDER.includes(a)||a===UNK||a===MUL)&&(ALLCOUNT[a]||DistanceFilter.active())) SEL.add(a)}); if(c&&CATS.includes(c)) fCat=c; if(r&&RTS.includes(r)) fRt=r; if(k==='vip'||k==='general'||CKS.includes(k)) fCathay=k; if(!NOCAT.has(fMich)&&lv&&LVS.includes(lv)) fLv=lv; }
+function visitFilterChanged(){if(DATA.length) render();}
+HoursFilter.bind(visitFilterChanged);
+DistanceFilter.bind(visitFilterChanged);
 window.addEventListener('hashchange',()=>{SEL.clear(); fMich='全部'; fCat='全部'; fRt='全部'; fCathay='全部'; fLv='全部'; readHash(); setAll(); if(DATA.length) render();});
 
 Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),
   fetch('one-plate.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])])  // 一盤名單載不到時不顯示「500盤單盤」，其他照常
-.then(([j,op])=>{DATA=j.concat((Array.isArray(op)?op:[]).filter(d=>d.city==='台北'||d.city==='新北').map(d=>({...d,op:true})));
+.then(([j,op])=>{DATA=j.concat((Array.isArray(op)?op:[]).map(d=>({...d,op:true})));
   if(!DATA.some(d=>d.op)){ delete MICHCAT[OP]; if(fMich===OP) fMich='全部'; }
   const twinCats=new Set(DATA.filter(d=>!d.closed&&(d.city==='台北'||d.city==='新北')).map(d=>d.cat).filter(Boolean));
   CATS=[...new Set(DATA.filter(d=>!d.closed).map(d=>d.cat).filter(Boolean))].filter(c=>twinCats.has(c));

@@ -1,0 +1,6 @@
+.distance-filter{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:4px 0 10px;font-size:.83rem;color:var(--sub)}
+.distance-filter button,.distance-filter select{font:inherit;color-scheme:dark;background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:7px;padding:5px 8px;max-width:100%;cursor:pointer}
+.distance-filter #locateDistance{color:var(--acc2)}
+.distance-filter :disabled{opacity:.6;cursor:default}
+.distance-filter small{color:var(--sub)}
+.distance-label{color:var(--acc2);font-size:.8rem}

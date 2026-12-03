@@ -94,13 +94,15 @@ const HoursFilter = (() => {
 
   const compiled = new Map();
   let point = null, matches = new WeakMap();
+  function matchesHours(hours) {
+    if (!point || !hours) return true;
+    if (!compiled.has(hours.text)) compiled.set(hours.text, compile(hours.text || ''));
+    return compiled.get(hours.text)(point);
+  }
   function includes(store) {
     if (!point) return true;
     if (matches.has(store)) return matches.get(store);
-    const keep = !store.closed && (!store.hours?.length || store.hours.some(h => {
-      if (!compiled.has(h.text)) compiled.set(h.text, compile(h.text || ''));
-      return compiled.get(h.text)(point);
-    }));
+    const keep = !store.closed && (!store.hours?.length || store.hours.some(matchesHours));
     matches.set(store, keep);
     return keep;
   }
@@ -117,5 +119,5 @@ const HoursFilter = (() => {
     input.addEventListener('input', update);
     clear.onclick = () => { input.value = ''; update(); input.focus(); };
   }
-  return {includes, bind};
+  return {includes, bind, matchesHours};
 })();
