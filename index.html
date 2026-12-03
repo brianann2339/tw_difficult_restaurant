@@ -128,7 +128,7 @@ footer b{color:var(--sub)}
 <script src="distance-filter.js?v=4"></script>
 <script src="restaurant-sort.js?v=2"></script>
 <script src="guide-data.js"></script>
-<script src="guide-lists.js?v=3"></script>
+<script src="guide-lists.js?v=4"></script>
 </head>
 <body>
 <header>
@@ -1262,10 +1262,8 @@ function gmapLine(d){
 const CATHAY={vip:['國泰VIP','cvip','國泰世華 × inline 卡友專屬訂位：VIP／頂級卡友專屬餐廳'],general:['國泰一般','cgen','國泰世華 × inline 卡友專屬訂位：全卡友專屬餐廳']};
 function cathayBadge(d){ const c=CATHAY[d.cathay]; return c?`<span class="b ${c[1]}" title="${c[2]}">${c[0]}</span>`:''; }
 function mtext(ys){   // 米其林歷屆：[2020,2021,2022,2023] →「2020–21 餐盤推薦、2022–23 入選」（2018–2021 稱餐盤推薦，2022 起稱入選）
-  const f=a=>{const r=[];a.forEach(y=>{const l=r[r.length-1]; if(l&&y===l[l.length-1]+1) l.push(y); else r.push([y]);});
-    return r.map(x=>x.length===1?String(x[0]):`${x[0]}–${String(x[x.length-1]).slice(2)}`).join('、');};
   const a=ys.filter(y=>y<=2021), b=ys.filter(y=>y>=2022);
-  return [a.length?f(a)+' 餐盤推薦':'', b.length?f(b)+' 入選':''].filter(Boolean).join('、');
+  return [a.length?GuideLists.yearRanges(a)+' 餐盤推薦':'', b.length?GuideLists.yearRanges(b)+' 入選':''].filter(Boolean).join('、');
 }
 function cardBadges(d){ return (d.cards||[]).filter(k=>CARDS[k]).map(k=>`<span class="b ccard" title="${CARDS[k][1]}">${CARDS[k][0]}</span>`).join(''); }
 function card(d){
@@ -1396,8 +1394,8 @@ buildCal();
 render();
 if(linkedShop){
   const card=document.querySelector('#grid .card, #gridClosed .card');
-  const history=card?.querySelector('.guide-history');
-  if(history) history.open=true;
+  const controls=document.querySelector('.controls');
+  if (card && getComputedStyle(controls).position==='sticky') card.style.scrollMarginTop=controls.offsetHeight+'px';
   card?.scrollIntoView({block:'start'});
 }
 </script>

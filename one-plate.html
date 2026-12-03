@@ -92,7 +92,7 @@ footer a{color:#8fb3e8}
 <script src="distance-filter.js?v=4"></script>
 <script src="restaurant-sort.js?v=2"></script>
 <script src="guide-data.js"></script>
-<script src="guide-lists.js?v=3"></script>
+<script src="guide-lists.js?v=4"></script>
 </head>
 <body>
 <header>
@@ -2713,8 +2713,8 @@ document.getElementById('stSweet').textContent=DATA.filter(KIND['500甜']).lengt
 render();
 if(linkedShop){
   const card=document.querySelector('#grid .card');
-  const history=card?.querySelector('.guide-history');
-  if(history) history.open=true;
+  const controls=document.querySelector('.controls');
+  if (card && getComputedStyle(controls).position==='sticky') card.style.scrollMarginTop=controls.offsetHeight+'px';
   card?.scrollIntoView({block:'start'});
 }
 </script>

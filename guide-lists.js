@@ -61,10 +61,8 @@ const GuideLists = (() => {
   function bind(render, archive=false) {
     const root=document.getElementById('guideFilter');
     root.innerHTML='<div class="guide-line"><div id="guideChoice" class="guide-row" role="group" aria-label="國際榜單" data-field="guide"></div>'+
-      (archive?'':'<a class="guide-archive" href="guides.html">歷屆名單</a>')+'</div>'+
-      '<div id="guideTier" class="guide-row" role="group" aria-label="榜單名次" data-field="tier" hidden></div>'+
-      '<div id="guideYear" class="guide-row" role="group" aria-label="榜單年度" data-field="year"></div>';
-    const yearRow=root.querySelector('#guideYear');
+      (archive?'<a class="guide-archive guide-clear-year" hidden></a>':'<a class="guide-archive" href="guides.html">歷屆名單</a>')+'</div>'+
+      '<div id="guideTier" class="guide-row" role="group" aria-label="榜單名次" data-field="tier" hidden></div>';
     const tierRow=root.querySelector('#guideTier');
     root.querySelector('#guideChoice').innerHTML=buttons([['','全部榜單'],...guideOptions]);
     tierRow.innerHTML=buttons([['','全部名次'],...Object.entries(tiers)]);
@@ -75,11 +73,8 @@ const GuideLists = (() => {
       if (years[selection.guide].includes(params.get('year'))) selection.year=params.get('year');
       if (hasTiers(selection.guide) && Object.hasOwn(tiers,params.get('tier'))) selection.tier=params.get('tier');
     }
-    function sync(guideChanged) {
-      if (guideChanged) {
-        yearRow.innerHTML=buttons([['','全部年度'],...years[selection.guide].map(y=>[y,y])]);
-        tierRow.hidden=!hasTiers(selection.guide);
-      }
+    function sync() {
+      tierRow.hidden=!hasTiers(selection.guide);
       for (const button of root.querySelectorAll('button')) {
         const active=button.dataset.value===selection[button.parentElement.dataset.field];
         button.classList.toggle('on',active);
@@ -90,19 +85,37 @@ const GuideLists = (() => {
         if (value) href.searchParams.set(key,value);
         else href.searchParams.delete(key);
       }
-      if (archive) window.history.replaceState(null,'',href);
-      else root.querySelector('a').href=href;
+      const anchor=root.querySelector('a');
+      if (archive) {
+        window.history.replaceState(null,'',href);
+        anchor.hidden=!selection.year;
+        if (selection.year) {
+          href.searchParams.delete('year');
+          anchor.href=href;
+          anchor.textContent='清除 '+selection.year+' 年篩選';
+        }
+      } else anchor.href=href;
     }
-    sync(true);
+    sync();
     root.addEventListener('click',event=>{
       const button=event.target.closest('button[data-value]');
       if (!button) return;
       const field=button.parentElement.dataset.field;
       if (selection[field]===button.dataset.value) return;
       selection=nextSelection(field,button.dataset.value);
-      sync(field==='guide');
+      sync();
       render();
     });
+  }
+
+  function yearRanges(years) {
+    const ranges=[];
+    for (const year of [...years].sort((a,b)=>a-b)) {
+      const last=ranges[ranges.length-1];
+      if (last && year===last[1]+1) last[1]=year;
+      else ranges.push([year,year]);
+    }
+    return ranges.map(([start,end])=>start===end?String(start):start+'–'+String(end).slice(2)).join('、');
   }
 
   function badges(store) {
@@ -119,7 +132,7 @@ const GuideLists = (() => {
       }
       for (const tier of [' 正式榜',' 延伸榜','']) {
         const years=yearsByTier.get(tier);
-        if (years) result.push('<span class="b guide-badge guide-'+guide+'">'+name+tier+'·'+years.size+'屆</span>');
+        if (years) result.push('<span class="b guide-badge guide-'+guide+'">'+name+tier+'·'+years.size+'屆（'+yearRanges(years)+'）</span>');
       }
     }
     return result.join('');
@@ -133,7 +146,7 @@ const GuideLists = (() => {
       const links=entries.filter(e=>e.guide===k).map(e=>link(e.source,e.year+' 年 '+rankText(k,e.rank))+(e.note?'（'+escape(e.note)+'）':''));
       return '<div><strong>'+labels[k]+'</strong> '+links.join('、')+'</div>';
     });
-    return '<details class="srcs guide-history"><summary>'+keys.map(k=>labels[k]).join('、')+' · 歷屆紀錄</summary>'+items.join('')+'</details>';
+    return '<details class="srcs guide-history"><summary>歷屆紀錄與來源</summary>'+items.join('')+'</details>';
   }
 
   function coverageText() {
@@ -146,5 +159,5 @@ const GuideLists = (() => {
     return [escape(note),...sources.map(s=>link(s.url,s.label))].filter(Boolean).join(' · ');
   }
 
-  return {bind,updateCounts,includes,matches,badges,history,coverageText,labels,rankText,escape,link};
+  return {bind,updateCounts,includes,matches,yearRanges,badges,history,coverageText,labels,rankText,escape,link};
 })();
