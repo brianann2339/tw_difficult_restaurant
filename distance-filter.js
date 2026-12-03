@@ -31,7 +31,7 @@ const DistanceFilter = (() => {
   function active() { return !!position && range !== 'all'; }
 
   function inRange(km) {
-    return range === 'far' ? km >= 5 : km <= Number(range);
+    return km <= Number(range);
   }
 
   function includes(store, scope) {
@@ -86,7 +86,7 @@ const DistanceFilter = (() => {
       <select id="distanceRange" aria-describedby="distanceStatus" disabled>
         <option value="all">不限距離</option><option value="1">1 km 以內</option>
         <option value="3">3 km 以內</option><option value="5">5 km 以內</option>
-        <option value="far">5 km 以上</option>
+        <option value="10">10 km 以內</option>
       </select>
       <button type="button" id="clearDistance" hidden>清除定位</button>
       <small id="distanceStatus" role="status" aria-live="polite"></small>`;
