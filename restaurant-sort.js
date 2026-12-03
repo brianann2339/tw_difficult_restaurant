@@ -4,6 +4,10 @@ const RestaurantSort = (() => {
 
   function mode() { return select?.value || 'default'; }
 
+  function selectDistance() {
+    select.value = 'distance';
+  }
+
   function sync() {
     if (!select) return;
     const located = DistanceFilter.hasPosition();
@@ -58,5 +62,5 @@ const RestaurantSort = (() => {
     }
   }
 
-  return {bind, sync, mode, apply};
+  return {bind, sync, mode, apply, selectDistance};
 })();

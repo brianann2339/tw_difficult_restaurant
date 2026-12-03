@@ -4,3 +4,7 @@
 .distance-filter :disabled{opacity:.6;cursor:default}
 .distance-filter small{color:var(--sub)}
 .distance-label{color:var(--acc2);font-size:.8rem}
+.distance-filter a,.guide-history a{color:var(--acc2);text-underline-offset:2px}
+.guide-history{margin:7px 0;color:var(--sub);font-size:.82rem}
+.guide-history summary{cursor:pointer}
+.distance-filter [hidden]{display:none}

@@ -1,13 +1,15 @@
 # 台灣預約困難餐廳圖鑑 tw_difficult_restaurant
 
-台灣餐廳的訂位與得獎紀錄，可依縣市、料理類型、放位方式與榜單篩選。收錄米其林、500盤、500碗與500甜。
+台灣餐廳的訂位與得獎紀錄，可依縣市、料理類型、放位方式與榜單篩選。收錄米其林、500盤、500碗、500甜及國際餐廳榜單。
 
 🌐 網頁:https://brianann2339.github.io/tw_difficult_restaurant/
 🗺 雙北分區地圖:https://brianann2339.github.io/tw_difficult_restaurant/map.html（點選或勾選台北市／新北市的區，列出該區餐廳；區界取自 OpenStreetMap）
 🍽 [500盤單盤、500碗與500甜名單](https://brianann2339.github.io/tw_difficult_restaurant/one-plate.html) 收錄主頁以外的入選店家。可直接開啟 [500甜分類](https://brianann2339.github.io/tw_difficult_restaurant/one-plate.html#sweet)。
+🏆 [國際餐廳榜單・歷屆台灣入選](https://brianann2339.github.io/tw_difficult_restaurant/guides.html) 可按指南、年度及 50 最佳餐廳榜單類型查看。紀錄連到來源及原站店卡。
 
 ## 資料
 
+- `guide-data.js` 按餐廳 ID 儲存亞洲 50、世界 50、黑珍珠的歷屆查核資料。每筆含年度、名次或鑽級、原名及來源，另記錄各指南的年度覆蓋與來源差異。
 - `restaurant-locations.json` 依餐廳 ID 收錄已核對的門市座標。每點依序為緯度、經度、對應 `hours` 的分店索引、行政區，及可核實的門市縣市。雙北以外標「外縣市」。
 - `data.json` — 結構化資料(欄位:name, city, cat, type, price, level 難度, platform, url 訂位連結, rule 放位規則, ruleType, ruleKey, phone, awards, status, src 來源)
 - `index.html` 內亦內嵌同一份 JSON(`<script id="data" type="application/json">`),供後續快速預約提醒程式直接讀取
@@ -84,3 +86,4 @@
 - 2026-12-03（續查）：複查原待確認的 45 家。12 家補上具體時段，3 家補上預約規則，1 家確認下午出攤，7 家的得獎或對應門市由 Google 地圖標示暫停營業。其餘 22 家保留待確認，逐店補上門市、查詢來源或聯絡線索。黃家豬心、品都串燒攤、阿棠牛肉湯的地圖連結指向卡片註明的現址或參考門市。
 - 2026-12-03（距離篩選）：主頁、名單與雙北地圖新增裝置定位。預設顯示 3 km 內，可選 1、3、5、10 km 以內，按最近符合條件的門市計算直線距離，並可搭配營業時間與其他篩選。共 3,109 家餐廳有門市座標，涵蓋 3,129 個地點。定位只在使用者按下按鈕後啟用，裝置位置只留在當頁記憶體。
 - 2026-12-03（排序）：主頁、名單與雙北地圖可切換預設排序、距離由近到遠、店名順序，以及 500 盤、500 碗、500 甜的入選總次數（每榜每屆各計一次）。距離排序需先定位，可搭配「不限距離」使用，此時沒有可用距離的店家列在最後。
+- 2026-12-03（國際榜單與定位排序）：亞洲 50、世界 50 的正式榜與官方延伸榜分列，另收錄黑珍珠入選紀錄。主頁、名單與雙北地圖可搭配既有條件篩選。定位成功時自動改用距離排序，仍可手動切換。

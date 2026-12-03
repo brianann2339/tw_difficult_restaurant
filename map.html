@@ -122,10 +122,12 @@ footer a{color:var(--sub)}
 .time-filter input,.time-filter button{color-scheme:dark;font:inherit;background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:7px;padding:5px 8px;max-width:100%;box-sizing:border-box}
 .time-filter button{cursor:pointer}.time-filter small{color:var(--dim)}
 </style>
-<link rel="stylesheet" href="distance-filter.css">
+<link rel="stylesheet" href="distance-filter.css?v=2">
 <script src="hours-filter.js?v=2"></script>
-<script src="distance-filter.js?v=3"></script>
-<script src="restaurant-sort.js"></script>
+<script src="distance-filter.js?v=4"></script>
+<script src="restaurant-sort.js?v=2"></script>
+<script src="guide-data.js"></script>
+<script src="guide-lists.js"></script>
 </head>
 <body>
 <header>
@@ -148,6 +150,7 @@ footer a{color:var(--sub)}
     <div class="time-filter"><label for="openAt">營業時間</label><input id="openAt" type="datetime-local" aria-describedby="timeHint"><button type="button" id="clearTime" hidden>清除時間</button><small id="timeHint">台灣時間 · 含待確認店家</small></div>
     <div id="distanceFilter" class="distance-filter"></div>
     <div id="sortControl" class="distance-filter"></div>
+    <div id="guideFilter" class="distance-filter"></div>
     <div class="row"><span class="lbl">台北市</span><div class="chips" id="chipsTpe"></div><button class="mini" type="button" data-all="台北">全選</button></div>
     <div class="row"><span class="lbl">新北市</span><div class="chips" id="chipsNtp"></div><button class="mini" type="button" data-all="新北">全選</button></div>
     <div class="row" id="rowUnk" hidden><span class="lbl">其他</span><div class="chips" id="chipsUnk"></div></div>
@@ -198,7 +201,7 @@ const mapAreas=new Map();
 function updateMapAreas(){
   mapAreas.clear();
   for(const d of DATA){
-    if(d.closed || !HoursFilter.includes(d)) continue;
+    if(d.closed || !GuideLists.includes(d) || !HoursFilter.includes(d)) continue;
     const areas=DistanceFilter.areas(d);
     if(areas===null){
       if(isTwinCity(d) && DistanceFilter.includes(d,ORDER)) mapAreas.set(d,listedAreas(d));
@@ -225,7 +228,7 @@ function inSel(d){
 function countIf(m,c,l){const s=[fMich,fCat,fLv]; fMich=m; fCat=c; fLv=l; const P=pool(); [fMich,fCat,fLv]=s; return P.filter(inSel).length}  // 類別、種類按鈕的店數：按下後清單會列的間數（沿用其他篩選；有勾選區時只算勾選的區，沒勾區時算雙北全部）
 function counts(list,areas=areasOf){const c={}; for(const d of list){const as=areas(d); if(!as.length){const k=d.multi?MUL:UNK; c[k]=(c[k]||0)+1;} for(const a of as) c[a]=(c[a]||0)+1;} return c}
 const ALLCOUNT={}; // 不分類別的店數（決定哪些區出現）：「全部」算主頁加名單頁；主頁各類別只算主頁；包含名單頁店家的榜單各算各的
-function setAll(){for(const k in ALLCOUNT) delete ALLCOUNT[k]; Object.assign(ALLCOUNT,counts(DATA.filter(d=>!d.closed&&isTwinCity(d)&&(NOCAT.has(fMich)||fMich==='全部'? MICHCAT[fMich](d) : !d.op)),listedAreas))}
+function setAll(){for(const k in ALLCOUNT) delete ALLCOUNT[k]; Object.assign(ALLCOUNT,counts(DATA.filter(d=>!d.closed&&GuideLists.includes(d)&&isTwinCity(d)&&(NOCAT.has(fMich)||fMich==='全部'? MICHCAT[fMich](d) : !d.op)),listedAreas))}
 let CUR={};         // 目前類別下各區店數（tooltip／填色／點擊用）
 function selectableArea(a){return ALLCOUNT[a] || CUR[a] || SEL.has(a)}
 function mapErr(msg){document.getElementById('map').insertAdjacentHTML('beforeend',`<div class="maperr">${msg}</div>`)}
@@ -360,6 +363,7 @@ function opCard(d){
     ${d.addr?`<div class="meta"><span class="lbl">📮 地址(${d.addrYear} ${esc(d.addrSrc||'500盤')} 官方地圖):</span>${esc(d.addr)}</div>`:''}
     ${distance?`<div class="distance-label">${esc(distance)}</div>`: ''}
     ${hoursLine(d)}
+    ${GuideLists.history(d)}
     ${d.s500&&d.cityNote?`<div class="note">📍 ${esc(d.cityNote)}</div>`:''}
     ${d.cat?`<div class="meta"><span class="lbl">🍴 種類:</span>${esc(d.cat)}${d.catSrc?`（${esc(d.catSrc)}）`:''}</div>`:''}
     ${multi}${dishLine(d)}${awardDishLine(d.bdishes,'🥣 500碗入選菜色','道')}${awardDishLine(d.sdishes,'🍰 500甜入選甜點','項')}${btns}
@@ -385,6 +389,7 @@ function card(d){
     <div class="rule"><b>放位規則:</b>${esc(d.rule)}</div>
     ${distance?`<div class="distance-label">${esc(distance)}</div>`: ''}
     ${hoursLine(d)}
+    ${GuideLists.history(d)}
     ${d.price?`<div class="meta"><span class="lbl">💰 價位:</span>${esc(d.price)}　<span class="lbl">🎫 平台:</span>${esc(d.platform||'—')}</div>`:''}
     ${d.mplate&&d.mplate.length?`<div class="meta"><span class="lbl">📕 米其林指南:</span>${mtext(d.mplate)}</div>`:''}
     ${multi}${dishLine(d)}${awardDishLine(d.bdishes,'🥣 500碗入選菜色','道')}${awardDishLine(d.sdishes,'🍰 500甜入選甜點','項')}${btns}${gmapLine(d)}</div>`;
@@ -413,8 +418,9 @@ function readHash(){let h=''; try{h=decodeURIComponent(location.hash.slice(1))}c
   if(m&&Object.prototype.hasOwnProperty.call(MICHCAT,m)) fMich=m; setAll(); ds.split(',').filter(Boolean).forEach(a=>{if((ORDER.includes(a)||a===UNK||a===MUL)&&(ALLCOUNT[a]||DistanceFilter.active())) SEL.add(a)}); if(c&&CATS.includes(c)) fCat=c; if(r&&RTS.includes(r)) fRt=r; if(k==='vip'||k==='general'||CKS.includes(k)) fCathay=k; if(!NOCAT.has(fMich)&&lv&&LVS.includes(lv)) fLv=lv; }
 function visitFilterChanged(){if(DATA.length) render();}
 HoursFilter.bind(visitFilterChanged);
-DistanceFilter.bind(visitFilterChanged);
+DistanceFilter.bind(visitFilterChanged, RestaurantSort.selectDistance);
 RestaurantSort.bind(visitFilterChanged);
+GuideLists.bind(()=>{setAll();visitFilterChanged()});
 window.addEventListener('hashchange',()=>{SEL.clear(); fMich='全部'; fCat='全部'; fRt='全部'; fCathay='全部'; fLv='全部'; readHash(); setAll(); if(DATA.length) render();});
 
 Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),

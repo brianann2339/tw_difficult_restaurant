@@ -87,7 +87,7 @@ const DistanceFilter = (() => {
     return '距離約 ' + formatDistance(closest.km) + (branch ? ' · ' + branch : '');
   }
 
-  function bind(render) {
+  function bind(render, onLocated) {
     const root = document.getElementById('distanceFilter');
     root.innerHTML = `<label for="distanceRange">距離</label>
       <button type="button" id="locateDistance">精準定位</button>
@@ -151,6 +151,7 @@ const DistanceFilter = (() => {
         cache = new WeakMap();
         showState();
         showAccuracy();
+        onLocated?.();
         render();
       }, error => {
         const message = error.code === 1 ? '未取得定位權限。可於瀏覽器設定允許位置後重試。'

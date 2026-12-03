@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>國際餐廳榜單・歷屆台灣入選｜台灣餐廳圖鑑</title>
+<style>
+:root{color-scheme:dark;--bg:#151210;--bg2:#1e1a17;--line:#473c32;--txt:#f0e9df;--sub:#baad9c;--acc2:#f4b860}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 "PingFang TC","Microsoft JhengHei",system-ui,sans-serif}main{max-width:850px;margin:auto;padding:28px 16px 60px}h1{font-size:clamp(1.45rem,4vw,2.05rem);margin:20px 0 12px}a{color:var(--acc2);text-underline-offset:3px}nav{font-size:.9rem}#guideFilter{padding:10px 0;border-block:1px solid var(--line)}#coverage,#count,.city{color:var(--sub);font-size:.87rem}.city{display:block}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 5px;border-bottom:1px solid var(--line)}th{color:var(--sub);font-size:.8rem}td:first-child{font-variant-numeric:tabular-nums}td:last-child{min-width:5rem}td a{display:inline-block}.status{color:#edae99}@media(max-width:550px){main{padding:16px 10px}table{font-size:.82rem}th,td{padding:8px 3px}.city{font-size:.75rem}}
+</style>
+<link rel="stylesheet" href="distance-filter.css?v=2">
+<script src="guide-data.js"></script><script src="guide-lists.js"></script>
+</head>
+<body><main>
+<nav><a href="index.html">← 餐廳圖鑑</a></nav>
+<h1>國際餐廳榜單・歷屆台灣入選</h1>
+<div id="guideFilter" class="distance-filter"></div>
+<p id="coverage"></p><p id="count" aria-live="polite"></p>
+<table><thead><tr><th>年度</th><th>餐廳</th><th>榜單</th><th>名次／評等</th></tr></thead><tbody id="results"></tbody></table>
+</main>
+<script>
+const {escape,link,labels,rankText}=GuideLists;
+function render() {
+  const entries=[];
+  for (const [id,store] of Object.entries(GUIDE_DATA.stores)) {
+    for (const record of store.records) if (GuideLists.matches(record)) entries.push({id,store,record});
+  }
+  const keys=Object.keys(labels);
+  entries.sort((a,b)=>b.record.year-a.record.year || keys.indexOf(a.record.guide)-keys.indexOf(b.record.guide) ||
+    (a.record.guide==='pearl'?b.record.rank-a.record.rank:a.record.rank-b.record.rank) ||
+    a.store.name.localeCompare(b.store.name,'zh-Hant-TW'));
+  document.getElementById('coverage').innerHTML=GuideLists.coverageText();
+  document.getElementById('count').textContent=entries.length?new Set(entries.map(e=>e.id)).size+' 家餐廳 · '+entries.length+' 筆入選紀錄':'此選擇目前沒有可列出的台灣入選紀錄。';
+  document.querySelector('table').hidden=!entries.length;
+  document.getElementById('results').innerHTML=entries.map(({id,store,record:r})=>{
+    const page=store.appendix?'one-plate.html':'index.html';
+    return '<tr><td>'+r.year+'</td><td><a href="'+page+'?shop='+encodeURIComponent(id)+'">'+escape(store.name)+'</a><span class="city">'+escape(store.city)+(store.closed?' · <span class="status">'+escape(store.closedLabel || '已歇業')+'</span>':'')+'</span></td><td>'+labels[r.guide]+'</td><td>'+link(r.source,rankText(r.guide,r.rank))+(r.note?'<details><summary>來源差異</summary>'+escape(r.note)+'</details>':'')+'</td></tr>';
+  }).join('');
+}
+GuideLists.bind(render,true);
+render();
+</script>
+</body></html>
