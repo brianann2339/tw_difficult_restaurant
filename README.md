@@ -9,7 +9,7 @@
 
 ## 資料
 
-- `guide-data.js` 按餐廳 ID 儲存亞洲 50、世界 50、黑珍珠的歷屆查核資料。每筆含年度、名次或鑽級、原名及來源，另記錄各指南的年度覆蓋與來源差異。
+- `guide-data.js` 按餐廳 ID 儲存亞洲 50、世界 50、黑珍珠、Tatler Best 20（台灣）的歷屆查核資料。每筆含年度、名次或鑽級（Tatler 不分名次，此欄為空）、原名及來源，另記錄各指南的年度覆蓋與來源差異。
 - `restaurant-locations.json` 依餐廳 ID 收錄已核對的門市座標。每點依序為緯度、經度、對應 `hours` 的分店索引、行政區，及可核實的門市縣市。雙北以外標「外縣市」。
 - `data.json` — 結構化資料(欄位:name, city, cat, type, price, level 難度, platform, url 訂位連結, rule 放位規則, ruleType, ruleKey, phone, awards, status, src 來源)
 - `index.html` 內亦內嵌同一份 JSON(`<script id="data" type="application/json">`),供後續快速預約提醒程式直接讀取
