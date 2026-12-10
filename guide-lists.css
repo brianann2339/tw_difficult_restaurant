@@ -12,5 +12,6 @@
 .guide-asia50{background:#24363c;color:#95dce6}
 .guide-world50{background:#302944;color:#d7bafa}
 .guide-pearl{background:#343143;color:#e2d3f3}
+.guide-tatler{background:#2f3620;color:#d3e39a}
 main #guideFilter .guide-row{flex-wrap:wrap}
 @media(max-height:700px){.controls:has(#guideFilter){position:static}}

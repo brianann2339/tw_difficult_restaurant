@@ -1,5 +1,5 @@
 const GuideLists = (() => {
-  const labels = {asia50:'亞洲 50 最佳餐廳', world50:'世界 50 最佳餐廳', pearl:'黑珍珠餐廳指南'};
+  const labels = {asia50:'亞洲 50 最佳餐廳', world50:'世界 50 最佳餐廳', pearl:'黑珍珠餐廳指南', tatler:'Tatler Best 20（台灣）'};
   const tiers={top:'正式榜（1–50）',extended:'官方延伸榜（51 名起）'};
   const recordedGuides=new Set(Object.values(GUIDE_DATA.stores).flatMap(store=>store.records.map(entry=>entry.guide)));
   const guideOptions=Object.entries(labels).filter(([key])=>recordedGuides.has(key));
@@ -121,7 +121,7 @@ const GuideLists = (() => {
   function badges(store) {
     const entries=GUIDE_DATA.stores[store.id]?.records;
     if (!entries) return '';
-    const names={asia50:'🌏 亞洲 50',world50:'🌐 世界 50',pearl:'💎 黑珍珠'};
+    const names={asia50:'🌏 亞洲 50',world50:'🌐 世界 50',pearl:'💎 黑珍珠',tatler:'🎩 Tatler Best 20'};
     const result=[];
     for (const [guide,name] of Object.entries(names)) {
       const yearsByTier=new Map();

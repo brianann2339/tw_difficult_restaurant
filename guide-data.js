@@ -575,6 +575,55 @@ const GUIDE_DATA = {
           ]
         }
       ]
+    },
+    "tatler": {
+      "note": "Tatler 每年選出台灣 20 家餐廳，各屆官方說明都是不分名次。2024 年首屆名為 Tatler Dining Awards，2025 年起名為 Tatler Best Taiwan。",
+      "sources": [
+        {
+          "label": "Tatler Best Taiwan 官方名單頁",
+          "url": "https://www.tatlerasia.com/list/best-restaurants-taiwan-zh-hant"
+        }
+      ],
+      "editions": [
+        {
+          "year": 2024,
+          "note": "首屆 Tatler Dining Awards（2024-03-18 公布）的「台灣 Top 20 最佳餐廳」，官方說明為不分名次。",
+          "sources": [
+            {
+              "label": "官方公告",
+              "url": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "note": "Tatler Best Taiwan 2025（2025-04-07 公布）的「Top 20 餐廳」，官方說明為依字母排序、不分名次。",
+          "sources": [
+            {
+              "label": "官方公告",
+              "url": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant"
+            },
+            {
+              "label": "Top 20 專文",
+              "url": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2025-top-20-restaurants-zh-hant"
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "note": "Tatler Best Taiwan 2026（2026-04-27 公布）的「Best 20 餐廳」，官方說明為依字母排序、不分名次。公告文章列 20 家；官方名單頁於 2026-12-10 列 19 家，未列 Mume。本站依公告文章收錄。",
+          "sources": [
+            {
+              "label": "官方公告",
+              "url": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant"
+            },
+            {
+              "label": "官方名單頁",
+              "url": "https://www.tatlerasia.com/list/best-restaurants-taiwan-zh-hant"
+            }
+          ]
+        }
+      ]
     }
   },
   "stores": {
@@ -702,6 +751,13 @@ const GUIDE_DATA = {
           "year": 2019,
           "rank": 2,
           "source": "https://www.hk01.com/一物/278306/黑珍珠2019-中國版米芝蓮結果公佈-燒肉-火鍋皆上榜",
+          "name": "RAW"
+        },
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
           "name": "RAW"
         }
       ]
@@ -837,6 +893,14 @@ const GUIDE_DATA = {
           "rank": 2,
           "source": "https://www.hk01.com/一物/278306/黑珍珠2019-中國版米芝蓮結果公佈-燒肉-火鍋皆上榜",
           "name": "MUME"
+        },
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "Mume",
+          "note": "官方公告文章列 20 家，含 Mume，Mume 的 Tatler 介紹頁也標示 2026 Best 20；官方名單頁於 2026-12-10 僅列 19 家，未列 Mume。"
         }
       ]
     },
@@ -951,6 +1015,27 @@ const GUIDE_DATA = {
           "rank": 26,
           "source": "https://www.the50.com/restaurants/best-in-asia/previous-list/2020",
           "name": "JL Studio"
+        },
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "JL Studio"
+        },
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "JL Studio"
+        },
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "JL Studio"
         }
       ]
     },
@@ -1029,6 +1114,27 @@ const GUIDE_DATA = {
           "rank": 1,
           "source": "https://web.phb123.com/shenghuo/meishi/64210.html",
           "name": "logy"
+        },
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "Logy"
+        },
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "Logy"
+        },
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "logy"
         }
       ]
     },
@@ -1088,6 +1194,13 @@ const GUIDE_DATA = {
           "rank": 99,
           "source": "https://www.the50.com/stories/News/asia-restaurants-51-100-list-in-pictures.html",
           "name": "Le Côté LM"
+        },
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "小樂沐 Le Côté LM"
         }
       ]
     },
@@ -1116,6 +1229,27 @@ const GUIDE_DATA = {
           "year": 2025,
           "rank": 1,
           "source": "https://knowledge.ivjn.us/zh-hant/works/black-pearl-guide-2025.html",
+          "name": "晶華軒"
+        },
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "Silks House 晶華軒"
+        },
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "Silks House 晶華軒"
+        },
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
           "name": "晶華軒"
         }
       ]
@@ -1366,6 +1500,558 @@ const GUIDE_DATA = {
           "rank": 1,
           "source": "https://www.am730.com.hk/article/163553",
           "name": "頤宮"
+        },
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "Le Palais 頤宮中餐廳"
+        }
+      ]
+    },
+    "restauranta": {
+      "name": "A",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "A"
+        },
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "Restaurant A"
+        },
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "A"
+        }
+      ]
+    },
+    "adastra": {
+      "name": "Ad Astra",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "AD Astra"
+        },
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "AD Astra"
+        }
+      ]
+    },
+    "akame": {
+      "name": "AKAME",
+      "city": "屏東",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "Akame"
+        },
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "Akame"
+        },
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "Akame"
+        }
+      ]
+    },
+    "denuit": {
+      "name": "de nuit",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "De Nuit"
+        },
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "De Nuit"
+        },
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "De Nuit"
+        }
+      ]
+    },
+    "eika": {
+      "name": "盈科",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "Eika 盈科"
+        },
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "Eika 盈科"
+        }
+      ]
+    },
+    "p500_31": {
+      "name": "Ephernité",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "Ephernité 法緹"
+        },
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "Ephernité 法緹"
+        },
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "Ephernité"
+        }
+      ]
+    },
+    "p500_605": {
+      "name": "fumée",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "Fumée Yakitori"
+        },
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "Fumée Yakitori"
+        }
+      ]
+    },
+    "frassi": {
+      "name": "FRASSI",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "Frassi"
+        },
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "FRASSI"
+        }
+      ]
+    },
+    "laviebythomasbhner": {
+      "name": "La Vie by Thomas Bühner",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "La Vie by Thomas Bühner"
+        },
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "La Vie by Thomas Bühner"
+        }
+      ]
+    },
+    "p500_945": {
+      "name": "Ristorante MO",
+      "city": "台南",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "MO Lab"
+        }
+      ]
+    },
+    "nobuo": {
+      "name": "NOBUO",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "Nobuo"
+        },
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "Nobuo"
+        }
+      ]
+    },
+    "amamoto": {
+      "name": "鮨天本",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "Sushi Amamoto 鮨天本"
+        }
+      ]
+    },
+    "anan": {
+      "name": "鮨安",
+      "city": "新竹",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "Sushi An"
+        }
+      ]
+    },
+    "tt": {
+      "name": "T+T",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "T+T"
+        }
+      ]
+    },
+    "tarroir": {
+      "name": "態芮",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "Taïrroir 態芮"
+        },
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "Taïrroir 態芮"
+        },
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "Taïrroir 態芮"
+        }
+      ]
+    },
+    "torien": {
+      "name": "鳥苑地雞燒",
+      "city": "台中",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2026,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-2026-zh-hant",
+          "name": "Torien Yakitori 鳥苑地雞燒"
+        }
+      ]
+    },
+    "p500_8": {
+      "name": "COAST",
+      "city": "台北",
+      "closed": true,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "Coast"
+        },
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "Coast"
+        }
+      ]
+    },
+    "p500_42": {
+      "name": "EMBERS",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "Embers"
+        },
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "Embers"
+        }
+      ]
+    },
+    "genbymattchen": {
+      "name": "雋",
+      "city": "高雄",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "Gen 雋"
+        }
+      ]
+    },
+    "inita": {
+      "name": "INITA",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "Inita"
+        }
+      ]
+    },
+    "mingfu": {
+      "name": "明福台菜海產",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "Ming Fu 明福台菜海產"
+        },
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "明福台菜海產"
+        }
+      ]
+    },
+    "yuenji": {
+      "name": "元紀‧台灣菜",
+      "city": "台中",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "Yuenji 元紀・台灣菜"
+        }
+      ]
+    },
+    "zea": {
+      "name": "ZEA",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-best-taiwan-zh-hant",
+          "name": "Zea"
+        },
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "Zea"
+        }
+      ]
+    },
+    "sho": {
+      "name": "承",
+      "city": "高雄",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "承Sho"
+        }
+      ]
+    },
+    "p500_611": {
+      "name": "朧粵",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "朧粵 Longyue"
+        }
+      ]
+    },
+    "mountainandseahouse": {
+      "name": "山海樓",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "山海樓"
+        }
+      ]
+    },
+    "oretachi": {
+      "name": "俺達の肉屋",
+      "city": "台中",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "tatler",
+          "year": 2024,
+          "rank": null,
+          "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
+          "name": "俺達の肉屋"
         }
       ]
     }
