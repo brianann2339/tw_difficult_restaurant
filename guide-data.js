@@ -624,6 +624,227 @@ const GUIDE_DATA = {
           ]
         }
       ]
+    },
+    "bnf": {
+      "note": "臺北國際牛肉麵節 2005 年由臺北市政府開辦；維基寫 2015 年市府取消此活動，2018 年起民間再自行舉辦。2018–2022 年的比賽各年名稱不同（2018 犇FUN嘉年華、2019 饗味國際大評比、2020 饕味國際大比拚、2022 牛肉麵國際大賞），2018、2020、2022 年的報導寫由台北市牛肉麵交流發展協會舉辦；維基百科把這幾年列在同一張冠軍表，本站照列；2023 年起報導再用「臺北國際牛肉麵節」名稱。收錄範圍比照維基百科「歷年比賽冠軍」表：各組最高獎（冠軍；2022 年起為鮮食組金牌，可多家並列），只收店家，個人參賽者與調理包組不收；2018 年沒有分組名次，只收秘密客評審特別獎（最佳湯料等單項獎不收）；2023 年樂齡組只頒人氣獎，照收；2019 年只排總名次，依維基收前三名；2020 年依維基另收協會特別獎。維基的表列到 2022 年，2009、2018 與 2023–2026 年的得獎店由本站依新聞補上。2005 年得獎者都是個人；2006 年維基列有得獎者（創意組寫洪師父牛肉麵），但查不到有日期的原文，2007 年報導又寫洪師父 2006 年是「雙亞軍」，兩者對不上，不收；2008 年查不到有日期的原文；2021 年因疫情暫停實體競賽。維基寫的名次與新聞原文不同時，以原文為準。",
+      "sources": [
+        {
+          "label": "維基百科「臺北國際牛肉麵節」",
+          "url": "https://zh.wikipedia.org/zh-tw/%E8%87%BA%E5%8C%97%E5%9C%8B%E9%9A%9B%E7%89%9B%E8%82%89%E9%BA%B5%E7%AF%80"
+        },
+        {
+          "label": "2021 年暫停競賽",
+          "url": "https://event-web.line.me/ectw/v2/article/oqq0B76"
+        }
+      ],
+      "editions": [
+        {
+          "year": 2007,
+          "note": "2007 台北國際牛肉麵嘉年華（挑戰牛魔王總決賽），收錄紅燒、清燉、創意三組第一名。維基另列國際組（得主為個人），不收。",
+          "sources": [
+            {
+              "label": "得獎報導",
+              "url": "https://news.ltn.com.tw/news/life/paper/165804"
+            }
+          ]
+        },
+        {
+          "year": 2009,
+          "note": "2009 台北國際牛肉麵節大廚選拔賽，只查到紅燒組冠軍的原文（台視頁面沒寫日期，圖片網址日期是 2009-11-24，中央社 2009-11-14 的紅燒組入圍名單有同一位老闆王鴻庚）；清燉、創意組冠軍查不到原文。",
+          "sources": [
+            {
+              "label": "得獎報導",
+              "url": "https://www.ttv.com.tw/CUISINE/Detail.aspx?rid=621"
+            },
+            {
+              "label": "入圍名單報導",
+              "url": "https://www.epochtimes.com/b5/9/11/14/n2722416.htm"
+            }
+          ]
+        },
+        {
+          "year": 2010,
+          "note": "2010 臺北國際牛肉麵節，收錄紅燒、清燉、創意三組冠軍。",
+          "sources": [
+            {
+              "label": "得獎報導",
+              "url": "https://www.epochtimes.com/b5/10/12/5/n3104869.htm"
+            }
+          ]
+        },
+        {
+          "year": 2011,
+          "note": "台北國際牛肉麵節牛王料理爭霸賽，收錄紅燒、清燉、米食、無限創意四組冠軍。ETtoday 該文寫「2012台北國際牛肉麵節邁入第7年」，但發稿日是 2011-11-21，維基也列在 2011 年，本站依舉辦年記 2011。",
+          "sources": [
+            {
+              "label": "得獎報導",
+              "url": "https://www.ettoday.net/news/20111121/8076.htm"
+            },
+            {
+              "label": "得獎報導",
+              "url": "https://blog.udn.com/eastolga/5862425"
+            }
+          ]
+        },
+        {
+          "year": 2012,
+          "note": "2012 台北國際牛肉麵節牛肉麵料理廚王大賽，收錄紅燒、清燉、創意米食三組冠軍。維基寫的清燉組洪二哥美食館、蕃茄組老董牛肉麵，同日的自由時報與中央社稿都沒有，也找不到其他可讀的原文，不收。",
+          "sources": [
+            {
+              "label": "得獎報導",
+              "url": "https://news.ltn.com.tw/news/life/breakingnews/731943"
+            },
+            {
+              "label": "中央社稿",
+              "url": "https://www.epochtimes.com/b5/12/12/2/n3743305.htm"
+            }
+          ]
+        },
+        {
+          "year": 2013,
+          "note": "2013 台北國際牛肉麵節廚神爭霸賽，收錄紅燒、清燉、創意三組冠軍（紅燒、創意組原文寫「勝出」）。",
+          "sources": [
+            {
+              "label": "得獎報導",
+              "url": "https://www.epochtimes.com/b5/13/11/10/n4007628.htm"
+            }
+          ]
+        },
+        {
+          "year": 2014,
+          "note": "第十屆台北牛肉麵節，收錄紅燒、清燉、創意三組冠軍；清燉、創意組只查到部落格來源。",
+          "sources": [
+            {
+              "label": "得獎報導",
+              "url": "https://news.ltn.com.tw/news/local/paper/822061"
+            },
+            {
+              "label": "得獎報導",
+              "url": "http://mars9977.pixnet.net/blog/post/394491752"
+            }
+          ]
+        },
+        {
+          "year": 2018,
+          "note": "2018 台北市牛肉麵犇FUN嘉年華 VS 秘密客大評比，沒有分組名次，收錄秘密客評審特別獎（最佳湯料、麵條等單項獎不收）。",
+          "sources": [
+            {
+              "label": "得獎報導",
+              "url": "https://cardu.com.tw/news/detail.php?36418="
+            },
+            {
+              "label": "協會主辦報導",
+              "url": "https://www.taipeitimes.com/News/lang/archives/2018/09/27/2003701210"
+            }
+          ]
+        },
+        {
+          "year": 2019,
+          "note": "2019 台北市牛肉麵饗味國際大評比，沒有分組，依維基收冠、亞、季軍。",
+          "sources": [
+            {
+              "label": "得獎報導",
+              "url": "https://travel.ettoday.net/article/1542087.htm"
+            }
+          ]
+        },
+        {
+          "year": 2020,
+          "note": "2020 台北市牛肉麵饕味國際大比拚，收錄紅燒、清燉、番茄三組冠軍與協會特別獎。",
+          "sources": [
+            {
+              "label": "得獎報導",
+              "url": "https://www.ettoday.net/news/20201020/1835878.htm"
+            },
+            {
+              "label": "得獎報導",
+              "url": "https://playing.ltn.com.tw/article/24126/1"
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "note": "2022 台北市牛肉麵國際大賞，收錄鮮食組紅燒、清燉、番茄三組金牌（可多家並列）；調理包組不收。",
+          "sources": [
+            {
+              "label": "得獎報導",
+              "url": "https://travel.ettoday.net/article/2340949.htm"
+            },
+            {
+              "label": "得獎報導",
+              "url": "https://n.yam.com/Article/20220918612889"
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "note": "2023 臺北國際牛肉麵節廚王大賽，收錄鮮食組紅燒、清燉、創意三組金牌（可多家並列）與首度舉辦的樂齡組人氣獎；調理包組不收。",
+          "sources": [
+            {
+              "label": "得獎報導",
+              "url": "https://www.nownews.com/news/6276822"
+            },
+            {
+              "label": "得獎報導",
+              "url": "https://n.yam.com/Article/20231008887149"
+            },
+            {
+              "label": "得獎報導",
+              "url": "https://travel.ettoday.net/article/2599615.htm"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "note": "2024 臺北國際牛肉麵節「最牛廚人」爭霸賽，收錄鮮食組紅燒、清燉、樂齡創意三組金牌；調理包組不收。",
+          "sources": [
+            {
+              "label": "得獎報導",
+              "url": "https://udn.com/news/story/7205/8286732"
+            },
+            {
+              "label": "得獎報導",
+              "url": "https://enews.tw/article/1236996"
+            },
+            {
+              "label": "得獎報導",
+              "url": "https://travel.ettoday.net/article/2834658.htm"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "note": "第 21 屆臺北國際牛肉麵節，收錄鮮食組紅燒、清燉、創意三組金牌；調理包組不收。",
+          "sources": [
+            {
+              "label": "得獎報導",
+              "url": "https://tbnews.com.tw/food/20251011-38374.html"
+            },
+            {
+              "label": "得獎報導",
+              "url": "https://www.nownews.com/news/6741236"
+            },
+            {
+              "label": "得獎報導",
+              "url": "https://tbnews.com.tw/food/20251012-38378.html"
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "note": "2026 臺北國際牛肉麵節，收錄鮮食組紅燒、清燉兩組金牌。",
+          "sources": [
+            {
+              "label": "得獎報導",
+              "url": "https://travel.ettoday.net/article/3252185.htm"
+            },
+            {
+              "label": "得獎報導",
+              "url": "https://travel.ettoday.net/article/3253031.htm"
+            }
+          ]
+        }
+      ]
     }
   },
   "stores": {
@@ -2052,6 +2273,900 @@ const GUIDE_DATA = {
           "rank": null,
           "source": "https://www.tatlerasia.com/dining/food/tatler-dining-awards-2024-top-20-winners-zh-hant",
           "name": "俺達の肉屋"
+        }
+      ]
+    },
+    "bnf_hongshifu": {
+      "name": "洪師父冠軍牛肉麵 建北店",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2007,
+          "rank": null,
+          "source": "https://news.ltn.com.tw/news/life/paper/165804",
+          "name": "洪師父麵食棧",
+          "place": "紅燒組冠軍",
+          "note": "得獎報導寫「洪師父麵食棧」"
+        },
+        {
+          "guide": "bnf",
+          "year": 2007,
+          "rank": null,
+          "source": "https://news.ltn.com.tw/news/life/paper/165804",
+          "name": "洪師父麵食棧",
+          "place": "清燉組冠軍",
+          "note": "得獎報導寫「洪師父麵食棧」"
+        },
+        {
+          "guide": "bnf",
+          "year": 2010,
+          "rank": null,
+          "source": "https://www.epochtimes.com/b5/10/12/5/n3104869.htm",
+          "name": "洪師父麵食棧",
+          "place": "紅燒組冠軍",
+          "note": "得獎報導寫「洪師父麵食棧」"
+        }
+      ]
+    },
+    "bnf_qlaoda": {
+      "name": "Q老大讚岐烏龍麵",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2007,
+          "rank": null,
+          "source": "https://news.ltn.com.tw/news/life/paper/165804",
+          "name": "Ｑ老大手打讚岐烏龍麵",
+          "place": "創意組第一名",
+          "note": "得獎報導寫「Ｑ老大手打讚岐烏龍麵」"
+        },
+        {
+          "guide": "bnf",
+          "year": 2011,
+          "rank": null,
+          "source": "https://blog.udn.com/eastolga/5862425",
+          "name": "Q老大日本讚岐烏龍麵",
+          "place": "無限創意組冠軍",
+          "note": "得獎報導寫「Q老大日本讚岐烏龍麵」"
+        }
+      ]
+    },
+    "bnf_liujia": {
+      "name": "劉家酸白菜火鍋 創始店",
+      "city": "高雄",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2009,
+          "rank": null,
+          "source": "https://www.ttv.com.tw/CUISINE/Detail.aspx?rid=621",
+          "name": "左營劉家酸菜白肉火鍋店",
+          "place": "紅燒組冠軍",
+          "note": "得獎報導寫「左營劉家酸菜白肉火鍋店」"
+        }
+      ]
+    },
+    "bnf_huangjia": {
+      "name": "皇家傳承牛肉麵 新海路",
+      "city": "新北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2010,
+          "rank": null,
+          "source": "https://www.epochtimes.com/b5/10/12/5/n3104869.htm",
+          "name": "板橋皇家牛肉麵",
+          "place": "清燉組冠軍",
+          "note": "得獎報導寫「板橋皇家牛肉麵」"
+        },
+        {
+          "guide": "bnf",
+          "year": 2012,
+          "rank": null,
+          "source": "https://news.ltn.com.tw/news/life/breakingnews/731943",
+          "name": "皇家傳承牛肉麵",
+          "place": "紅燒組冠軍",
+          "note": "得獎報導寫「皇家傳承牛肉麵」"
+        },
+        {
+          "guide": "bnf",
+          "year": 2019,
+          "rank": null,
+          "source": "https://travel.ettoday.net/article/1542087.htm",
+          "name": "皇家傳承",
+          "place": "冠軍",
+          "note": "得獎報導寫「皇家傳承」"
+        },
+        {
+          "guide": "bnf",
+          "year": 2020,
+          "rank": null,
+          "source": "https://www.ettoday.net/news/20201020/1835878.htm",
+          "name": "皇家傳承",
+          "place": "紅燒組冠軍",
+          "note": "得獎報導寫「皇家傳承」"
+        },
+        {
+          "guide": "bnf",
+          "year": 2024,
+          "rank": null,
+          "source": "https://enews.tw/article/1236996",
+          "name": "皇家傳承",
+          "place": "清燉組金牌",
+          "note": "得獎報導寫「皇家傳承」"
+        }
+      ]
+    },
+    "bnf_caesar": {
+      "name": "墾丁凱撒大飯店",
+      "city": "屏東",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2013,
+          "rank": null,
+          "source": "https://www.epochtimes.com/b5/13/11/10/n4007628.htm",
+          "name": "墾丁凱撒大飯店",
+          "place": "紅燒組冠軍"
+        }
+      ]
+    },
+    "bnf_aniu": {
+      "name": "阿牛冠軍牛肉麵",
+      "city": "台東",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2013,
+          "rank": null,
+          "source": "https://www.epochtimes.com/b5/13/11/10/n4007628.htm",
+          "name": "阿牛牛肉麵",
+          "place": "清燉組冠軍",
+          "note": "得獎報導寫「阿牛牛肉麵」；食尚玩家 2025 年文章寫台東鹿野「鹿野大骨麵」老闆曾拿下這屆清燉組冠軍，與阿牛的關係查不到"
+        },
+        {
+          "guide": "bnf",
+          "year": 2014,
+          "rank": null,
+          "source": "http://mars9977.pixnet.net/blog/post/394491752",
+          "name": "阿牛牛肉麵廚",
+          "place": "清燉組冠軍",
+          "note": "得獎報導寫「阿牛牛肉麵廚」；食尚玩家 2025 年文章寫台東鹿野「鹿野大骨麵」老闆曾拿下這屆清燉組冠軍，與阿牛的關係查不到"
+        },
+        {
+          "guide": "bnf",
+          "year": 2020,
+          "rank": null,
+          "source": "https://www.ettoday.net/news/20201020/1835878.htm",
+          "name": "阿牛牛肉麵",
+          "place": "清燉組冠軍",
+          "note": "得獎報導寫「阿牛牛肉麵」"
+        },
+        {
+          "guide": "bnf",
+          "year": 2023,
+          "rank": null,
+          "source": "https://travel.ettoday.net/article/2599615.htm",
+          "name": "阿牛牛肉麵",
+          "place": "樂齡組人氣獎",
+          "note": "得獎報導寫「阿牛牛肉麵」"
+        },
+        {
+          "guide": "bnf",
+          "year": 2024,
+          "rank": null,
+          "source": "https://travel.ettoday.net/article/2834658.htm",
+          "name": "阿牛牛肉麵",
+          "place": "樂齡創意組金牌",
+          "note": "得獎報導寫「阿牛牛肉麵」"
+        },
+        {
+          "guide": "bnf",
+          "year": 2026,
+          "rank": null,
+          "source": "https://travel.ettoday.net/article/3252185.htm",
+          "name": "阿牛牛肉麵",
+          "place": "紅燒組金牌",
+          "note": "得獎報導寫「阿牛牛肉麵」"
+        }
+      ]
+    },
+    "bnf_zhangjia": {
+      "name": "張家川味父愛牛肉麵食館",
+      "city": "屏東",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2014,
+          "rank": null,
+          "source": "https://news.ltn.com.tw/news/local/paper/822061",
+          "name": "張家川味牛肉麵店",
+          "place": "紅燒組冠軍",
+          "note": "得獎報導寫「張家川味牛肉麵店」"
+        }
+      ]
+    },
+    "bnf_banmutian": {
+      "name": "半畝田北方麵食館",
+      "city": "嘉義",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2014,
+          "rank": null,
+          "source": "http://mars9977.pixnet.net/blog/post/394491752",
+          "name": "半畝田北方麵食",
+          "place": "創意組冠軍",
+          "note": "得獎報導寫「半畝田北方麵食」"
+        }
+      ]
+    },
+    "bnf_niuzhuangyuan": {
+      "name": "牛莊園牛肉麵",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2018,
+          "rank": null,
+          "source": "https://cardu.com.tw/news/detail.php?36418=",
+          "name": "牛莊園牛肉麵",
+          "place": "秘密客評審特別獎"
+        }
+      ]
+    },
+    "bnf_bandao": {
+      "name": "半島牛肉麵",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2018,
+          "rank": null,
+          "source": "https://cardu.com.tw/news/detail.php?36418=",
+          "name": "半島牛肉麵",
+          "place": "秘密客評審特別獎"
+        }
+      ]
+    },
+    "bnf_jinjianfang": {
+      "name": "津見坊牛肉麵",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2018,
+          "rank": null,
+          "source": "https://cardu.com.tw/news/detail.php?36418=",
+          "name": "津見坊",
+          "place": "秘密客評審特別獎",
+          "note": "得獎報導寫「津見坊」"
+        }
+      ]
+    },
+    "bnf_yipin": {
+      "name": "台灣一品 拉麵與刀削麵",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2019,
+          "rank": null,
+          "source": "https://travel.ettoday.net/article/1542087.htm",
+          "name": "台灣一品",
+          "place": "亞軍",
+          "note": "得獎報導寫「台灣一品」"
+        }
+      ]
+    },
+    "bnf_niurouwang": {
+      "name": "新樁牛（原新莊牛肉大王餐廳）",
+      "city": "新北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2020,
+          "rank": null,
+          "source": "https://playing.ltn.com.tw/article/24126/1",
+          "name": "牛肉大王餐廳",
+          "place": "協會特別獎",
+          "note": "得獎報導寫「牛肉大王餐廳」"
+        }
+      ]
+    },
+    "bnf_laoye": {
+      "name": "台北老爺大酒店 Le Café",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2022,
+          "rank": null,
+          "source": "https://travel.ettoday.net/article/2340949.htm",
+          "name": "老爺大酒店",
+          "place": "紅燒組金牌",
+          "note": "得獎報導寫「老爺大酒店」"
+        }
+      ]
+    },
+    "bnf_liangzhi": {
+      "name": "兩支北方麵食館 土城總店",
+      "city": "新北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2022,
+          "rank": null,
+          "source": "https://travel.ettoday.net/article/2340949.htm",
+          "name": "兩支北方麵食館",
+          "place": "紅燒組金牌",
+          "note": "得獎報導寫「兩支北方麵食館」"
+        }
+      ]
+    },
+    "bnf_shipian": {
+      "name": "詩篇咖啡餐廳",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2022,
+          "rank": null,
+          "source": "https://n.yam.com/Article/20220918612889",
+          "name": "詩篇咖啡餐廳",
+          "place": "番茄組金牌"
+        },
+        {
+          "guide": "bnf",
+          "year": 2023,
+          "rank": null,
+          "source": "https://n.yam.com/Article/20231008887149",
+          "name": "詩篇咖啡餐廳",
+          "place": "清燉組金牌"
+        }
+      ]
+    },
+    "bnf_hairui": {
+      "name": "海瑞摃丸 西門總店",
+      "city": "新竹",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2022,
+          "rank": null,
+          "source": "https://n.yam.com/Article/20220918612889",
+          "name": "海瑞摃丸",
+          "place": "番茄組金牌",
+          "note": "得獎報導寫「海瑞摃丸」"
+        },
+        {
+          "guide": "bnf",
+          "year": 2023,
+          "rank": null,
+          "source": "https://n.yam.com/Article/20231008887149",
+          "name": "海瑞摃丸",
+          "place": "創意組金牌",
+          "note": "得獎報導寫「海瑞摃丸」"
+        }
+      ]
+    },
+    "bnf_laopang": {
+      "name": "老龐家傳牛肉麵 永大店",
+      "city": "台南",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2023,
+          "rank": null,
+          "source": "https://www.nownews.com/news/6276822",
+          "name": "老龐家傳牛肉麵",
+          "place": "紅燒組金牌",
+          "note": "得獎報導寫「老龐家傳牛肉麵」"
+        },
+        {
+          "guide": "bnf",
+          "year": 2024,
+          "rank": null,
+          "source": "https://udn.com/news/story/7205/8286732",
+          "name": "老龐家傳牛肉麵",
+          "place": "紅燒組金牌",
+          "note": "得獎報導寫「老龐家傳牛肉麵」"
+        }
+      ]
+    },
+    "bnf_junshifu": {
+      "name": "竣師父牛肉麵 大安店",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2023,
+          "rank": null,
+          "source": "https://www.nownews.com/news/6276822",
+          "name": "竣師父牛肉麵",
+          "place": "紅燒組金牌",
+          "note": "得獎報導寫「竣師父牛肉麵」"
+        },
+        {
+          "guide": "bnf",
+          "year": 2024,
+          "rank": null,
+          "source": "https://travel.ettoday.net/article/2834658.htm",
+          "name": "竣師父牛肉麵",
+          "place": "樂齡創意組金牌",
+          "note": "得獎報導寫「竣師父牛肉麵」"
+        },
+        {
+          "guide": "bnf",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.nownews.com/news/6741236",
+          "name": "竣師父牛肉麵",
+          "place": "清燉組金牌",
+          "note": "得獎報導寫「竣師父牛肉麵」"
+        }
+      ]
+    },
+    "bnf_yinzizai": {
+      "name": "癮.自在",
+      "city": "新北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2023,
+          "rank": null,
+          "source": "https://www.nownews.com/news/6276822",
+          "name": "癮-自在",
+          "place": "紅燒組金牌",
+          "note": "得獎報導寫「癮-自在」"
+        }
+      ]
+    },
+    "bnf_pengyuan": {
+      "name": "彭園 林森店",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2023,
+          "rank": null,
+          "source": "https://n.yam.com/Article/20231008887149",
+          "name": "彭園會館-林森店",
+          "place": "清燉組金牌",
+          "note": "得獎報導寫「彭園會館-林森店」"
+        }
+      ]
+    },
+    "bnf_chunxin": {
+      "name": "淳心製麵",
+      "city": "台中",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2023,
+          "rank": null,
+          "source": "https://n.yam.com/Article/20231008887149",
+          "name": "淳心製麵",
+          "place": "創意組金牌"
+        }
+      ]
+    },
+    "bnf_yanjiang": {
+      "name": "岩漿火鍋",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2024,
+          "rank": null,
+          "source": "https://udn.com/news/story/7205/8286732",
+          "name": "岩漿火鍋",
+          "place": "紅燒組金牌"
+        }
+      ]
+    },
+    "bnf_bafang": {
+      "name": "八方雲集",
+      "city": "全台",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2024,
+          "rank": null,
+          "source": "https://udn.com/news/story/7205/8286732",
+          "name": "八方雲集",
+          "place": "紅燒組金牌"
+        }
+      ]
+    },
+    "bnf_daren": {
+      "name": "達人麵館",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2024,
+          "rank": null,
+          "source": "https://enews.tw/article/1236996",
+          "name": "達人麵館",
+          "place": "清燉組金牌"
+        }
+      ]
+    },
+    "bnf_taoyuansheraton": {
+      "name": "桃園喜來登酒店",
+      "city": "桃園",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2025,
+          "rank": null,
+          "source": "https://tbnews.com.tw/food/20251011-38374.html",
+          "name": "桃園喜來登酒店",
+          "place": "紅燒組金牌"
+        }
+      ]
+    },
+    "bnf_dukang": {
+      "name": "肚康・食研所 天津店",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2025,
+          "rank": null,
+          "source": "https://tbnews.com.tw/food/20251011-38374.html",
+          "name": "肚康食研所",
+          "place": "紅燒組金牌",
+          "note": "得獎報導寫「肚康食研所」"
+        }
+      ]
+    },
+    "bnf_xiaoye": {
+      "name": "宵夜牛肉麵大王 安和店",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2025,
+          "rank": null,
+          "source": "https://tbnews.com.tw/food/20251011-38374.html",
+          "name": "宵夜牛肉麵大王",
+          "place": "紅燒組金牌",
+          "note": "得獎報導寫「宵夜牛肉麵大王」"
+        }
+      ]
+    },
+    "bnf_haoshi": {
+      "name": "好食圓滿",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2025,
+          "rank": null,
+          "source": "https://www.nownews.com/news/6741236",
+          "name": "好食圓滿",
+          "place": "清燉組金牌"
+        }
+      ]
+    },
+    "bnf_howard": {
+      "name": "台北福華大飯店",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2025,
+          "rank": null,
+          "source": "https://tbnews.com.tw/food/20251012-38378.html",
+          "name": "臺北福華大飯店",
+          "place": "創意組金牌",
+          "note": "得獎報導寫「臺北福華大飯店」"
+        }
+      ]
+    },
+    "bnf_sanshichu": {
+      "name": "叁食初私房菜",
+      "city": "台中",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2026,
+          "rank": null,
+          "source": "https://travel.ettoday.net/article/3252185.htm",
+          "name": "叁食初",
+          "place": "紅燒組金牌",
+          "note": "得獎報導寫「叁食初」"
+        }
+      ]
+    },
+    "bnf_nangang": {
+      "name": "南港燴館中餐廳",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2026,
+          "rank": null,
+          "source": "https://travel.ettoday.net/article/3253031.htm",
+          "name": "南港燴館中餐廳",
+          "place": "清燉組金牌"
+        }
+      ]
+    },
+    "bnf_fengshan": {
+      "name": "鳳山湯味小吃店",
+      "city": "地區未確認",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2010,
+          "rank": null,
+          "source": "https://www.epochtimes.com/b5/10/12/5/n3104869.htm",
+          "name": "鳳山湯味小吃店",
+          "place": "創意組冠軍"
+        }
+      ]
+    },
+    "bnf_room18": {
+      "name": "ROOM 18",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2011,
+          "rank": null,
+          "source": "https://www.ettoday.net/news/20111121/8076.htm",
+          "name": "ROOM 18",
+          "place": "紅燒組冠軍"
+        }
+      ]
+    },
+    "bnf_gongfu": {
+      "name": "功夫蘭州",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2011,
+          "rank": null,
+          "source": "https://www.ettoday.net/news/20111121/8076.htm",
+          "name": "功夫蘭州",
+          "place": "清燉組冠軍"
+        },
+        {
+          "guide": "bnf",
+          "year": 2011,
+          "rank": null,
+          "source": "https://www.ettoday.net/news/20111121/8076.htm",
+          "name": "功夫蘭州",
+          "place": "米食組冠軍"
+        }
+      ]
+    },
+    "bnf_baodao": {
+      "name": "寶島晶華",
+      "city": "地區未確認",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2012,
+          "rank": null,
+          "source": "https://news.ltn.com.tw/news/life/breakingnews/731943",
+          "name": "寶島晶華",
+          "place": "創意米食組冠軍"
+        }
+      ]
+    },
+    "bnf_luoqing": {
+      "name": "螺情滷味",
+      "city": "雲林",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2013,
+          "rank": null,
+          "source": "https://www.epochtimes.com/b5/13/11/10/n4007628.htm",
+          "name": "螺情滷味",
+          "place": "創意組冠軍"
+        }
+      ]
+    },
+    "bnf_qiaojiao": {
+      "name": "基隆翹腳牛肉麵",
+      "city": "基隆",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2022,
+          "rank": null,
+          "source": "https://n.yam.com/Article/20220918612889",
+          "name": "基隆翹腳牛肉麵",
+          "place": "清燉組金牌"
+        }
+      ]
+    },
+    "bnf_niujiangjun": {
+      "name": "牛將軍小吃店",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2019,
+          "rank": null,
+          "source": "https://travel.ettoday.net/article/1542087.htm",
+          "name": "牛將軍小吃店",
+          "place": "季軍"
+        },
+        {
+          "guide": "bnf",
+          "year": 2020,
+          "rank": null,
+          "source": "https://www.ettoday.net/news/20201020/1835878.htm",
+          "name": "牛將軍小吃店",
+          "place": "番茄組冠軍"
+        }
+      ]
+    },
+    "bnf_jindafang": {
+      "name": "金大方麵食館",
+      "city": "地區未確認",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2022,
+          "rank": null,
+          "source": "https://travel.ettoday.net/article/2340949.htm",
+          "name": "金大方麵食館",
+          "place": "紅燒組金牌"
+        }
+      ]
+    },
+    "bnf_yunshui": {
+      "name": "雲水食堂",
+      "city": "地區未確認",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2025,
+          "rank": null,
+          "source": "https://tbnews.com.tw/food/20251012-38378.html",
+          "name": "雲水食堂",
+          "place": "創意組金牌"
+        }
+      ]
+    },
+    "bnf_laile": {
+      "name": "來了就吃",
+      "city": "地區未確認",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2025,
+          "rank": null,
+          "source": "https://tbnews.com.tw/food/20251012-38378.html",
+          "name": "來了就吃",
+          "place": "創意組金牌"
+        }
+      ]
+    },
+    "bnf_kao": {
+      "name": "犒",
+      "city": "地區未確認",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2026,
+          "rank": null,
+          "source": "https://travel.ettoday.net/article/3253031.htm",
+          "name": "犒",
+          "place": "清燉組金牌"
+        }
+      ]
+    },
+    "p500_631": {
+      "name": "台北晶華 蘭亭",
+      "city": "台北",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2012,
+          "rank": null,
+          "source": "https://news.ltn.com.tw/news/life/breakingnews/731943",
+          "name": "晶華酒店蘭亭俱樂部",
+          "place": "清燉組冠軍",
+          "note": "得獎報導寫「晶華酒店蘭亭俱樂部」"
         }
       ]
     }

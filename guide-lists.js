@@ -1,5 +1,5 @@
 const GuideLists = (() => {
-  const labels = {asia50:'亞洲 50 最佳餐廳', world50:'世界 50 最佳餐廳', pearl:'黑珍珠餐廳指南', tatler:'Tatler Best 20（台灣）'};
+  const labels = {asia50:'亞洲 50 最佳餐廳', world50:'世界 50 最佳餐廳', pearl:'黑珍珠餐廳指南', tatler:'Tatler Best 20（台灣）', bnf:'臺北國際牛肉麵節'};
   const tiers={top:'正式榜（1–50）',extended:'官方延伸榜（51 名起）'};
   const recordedGuides=new Set(Object.values(GUIDE_DATA.stores).flatMap(store=>store.records.map(entry=>entry.guide)));
   const guideOptions=Object.entries(labels).filter(([key])=>recordedGuides.has(key));
@@ -18,7 +18,8 @@ const GuideLists = (() => {
     return '<a href="'+escape(url)+'" target="_blank" rel="noopener">'+escape(label)+'</a>';
   }
 
-  function rankText(kind, rank) {
+  function rankText(kind, rank, place) {
+    if (kind === 'bnf') return place || '得獎';
     if (rank == null) return '入選';
     if (kind === 'pearl') return rank+' 鑽';
     return '第 '+rank+' 名'+(rank>50?'（延伸榜）':'（正式榜）');
@@ -60,7 +61,7 @@ const GuideLists = (() => {
 
   function bind(render, archive=false) {
     const root=document.getElementById('guideFilter');
-    root.innerHTML='<div class="guide-line"><div id="guideChoice" class="guide-row" role="group" aria-label="國際榜單" data-field="guide"></div>'+
+    root.innerHTML='<div class="guide-line"><div id="guideChoice" class="guide-row" role="group" aria-label="榜單與競賽" data-field="guide"></div>'+
       (archive?'<a class="guide-archive guide-clear-year" hidden></a>':'<a class="guide-archive" href="guides.html">歷屆名單</a>')+'</div>'+
       '<div id="guideTier" class="guide-row" role="group" aria-label="榜單名次" data-field="tier" hidden></div>';
     const tierRow=root.querySelector('#guideTier');
@@ -121,7 +122,7 @@ const GuideLists = (() => {
   function badges(store) {
     const entries=GUIDE_DATA.stores[store.id]?.records;
     if (!entries) return '';
-    const names={asia50:'🌏 亞洲 50',world50:'🌐 世界 50',pearl:'💎 黑珍珠',tatler:'🎩 Tatler Best 20'};
+    const names={asia50:'🌏 亞洲 50',world50:'🌐 世界 50',pearl:'💎 黑珍珠',tatler:'🎩 Tatler Best 20',bnf:'🍜 牛肉麵節'};
     const result=[];
     for (const [guide,name] of Object.entries(names)) {
       const yearsByTier=new Map();
@@ -143,7 +144,7 @@ const GuideLists = (() => {
     if (!entries) return '';
     const keys=Object.keys(labels).filter(k=>entries.some(e=>e.guide===k));
     const items=keys.map(k=>{
-      const links=entries.filter(e=>e.guide===k).map(e=>link(e.source,e.year+' 年 '+rankText(k,e.rank))+(e.note?'（'+escape(e.note)+'）':''));
+      const links=entries.filter(e=>e.guide===k).map(e=>link(e.source,e.year+' 年 '+rankText(k,e.rank,e.place))+(e.note?'（'+escape(e.note)+'）':''));
       return '<div><strong>'+labels[k]+'</strong> '+links.join('、')+'</div>';
     });
     return '<details class="srcs guide-history"><summary>歷屆紀錄與來源</summary>'+items.join('')+'</details>';

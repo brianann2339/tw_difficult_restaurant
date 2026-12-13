@@ -13,5 +13,6 @@
 .guide-world50{background:#302944;color:#d7bafa}
 .guide-pearl{background:#343143;color:#e2d3f3}
 .guide-tatler{background:#2f3620;color:#d3e39a}
+.guide-bnf{background:#3f2424;color:#f2b0a0}
 main #guideFilter .guide-row{flex-wrap:wrap}
 @media(max-height:700px){.controls:has(#guideFilter){position:static}}
