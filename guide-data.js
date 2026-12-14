@@ -676,11 +676,15 @@ const GUIDE_DATA = {
         },
         {
           "year": 2009,
-          "note": "2009 台北國際牛肉麵節大廚選拔賽，只查到紅燒組冠軍的原文（台視頁面沒寫日期，圖片網址日期是 2009-11-24，中央社 2009-11-14 的紅燒組入圍名單有同一位老闆王鴻庚）；清燉、創意組冠軍查不到原文。",
+          "note": "2009 台北國際牛肉麵節牛肉麵大廚選拔賽，收錄紅燒、創意、清燉三組冠軍，依中央社 2009-11-22 稿（newtalk.tw 刊登）：稿中依序列出三組得獎店，另寫創意組冠軍陳永祐、清燉組冠軍章雪蘭，2015 年 PTT 歷屆名次整理的對應相同；紅燒組另有台視美食頁（頁面沒寫日期）。",
           "sources": [
             {
               "label": "得獎報導",
               "url": "https://www.ttv.com.tw/CUISINE/Detail.aspx?rid=621"
+            },
+            {
+              "label": "得獎報導",
+              "url": "https://newtalk.tw/news/view/2009-11-22/2100"
             },
             {
               "label": "入圍名單報導",
@@ -2392,6 +2396,15 @@ const GUIDE_DATA = {
         },
         {
           "guide": "bnf",
+          "year": 2009,
+          "rank": null,
+          "source": "https://newtalk.tw/news/view/2009-11-22/2100",
+          "name": "Q老大日本讚歧烏龍麵",
+          "place": "創意組冠軍",
+          "note": "得獎報導寫「Q老大日本讚歧烏龍麵」"
+        },
+        {
+          "guide": "bnf",
           "year": 2011,
           "rank": null,
           "source": "https://blog.udn.com/eastolga/5862425",
@@ -3198,6 +3211,22 @@ const GUIDE_DATA = {
           "source": "https://tbnews.com.tw/food/20251012-38378.html",
           "name": "來了就吃",
           "place": "創意組金牌"
+        }
+      ]
+    },
+    "bnf_malatiantang": {
+      "name": "麻辣天堂牛肉麵店",
+      "city": "地區未確認",
+      "closed": false,
+      "appendix": false,
+      "records": [
+        {
+          "guide": "bnf",
+          "year": 2009,
+          "rank": null,
+          "source": "https://newtalk.tw/news/view/2009-11-22/2100",
+          "name": "麻辣天堂牛肉麵店",
+          "place": "清燉組冠軍"
         }
       ]
     },
